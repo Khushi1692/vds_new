@@ -25,6 +25,7 @@ import Insights from './pages/Insights/Insights';
 import TradeAccount from './pages/TradeAccount/TradeAccount';
 import AdminPortal from './pages/Admin/AdminPortal';
 import ScrollToTop from './components/ScrollToTop';
+import RouteMetaUpdater from './components/SEO/RouteMetaUpdater';
 import { CartProvider } from './context/CartContext';
 import { QuoteProvider } from './context/QuoteContext';
 import { AuthProvider } from './context/AuthContext';
@@ -37,6 +38,7 @@ function LayoutWrapper({ children }) {
   return (
     <>
       <ScrollToTop />
+      <RouteMetaUpdater />
       {!isAdminPath && <Header />}
       {children}
       {!isAdminPath && <Footer />}

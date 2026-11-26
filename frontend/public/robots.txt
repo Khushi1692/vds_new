@@ -1,0 +1,16 @@
+# Robots.txt for Victoria Diagnostic Supplies (vdsupplies.com.au)
+User-agent: *
+Allow: /
+
+# Disallow internal operations & checkout flows
+Disallow: /admin
+Disallow: /admin/*
+Disallow: /vds-internal-ops
+Disallow: /vds-internal-ops/*
+Disallow: /orders
+Disallow: /profile
+Disallow: /checkout
+Disallow: /success
+
+# XML Sitemap
+Sitemap: https://vdsupplies.com.au/sitemap.xml
