@@ -101,6 +101,7 @@ export default function Footer() {
             <li><Link to="/quality">Quality & ARTG</Link></li>
             <li><Link to="/procurement">Smart procurement</Link></li>
             <li><Link to="/insights">Insights</Link></li>
+            <li><Link to="/terms">Terms & Conditions</Link></li>
           </ul>
         </div>
 
@@ -127,7 +128,8 @@ export default function Footer() {
         <div className="container footer__bottom-inner" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', borderTop: '1px solid rgba(255,255,255,0.05)', paddingTop: '1.5rem', paddingBottom: '2rem' }}>
           <p style={{ color: 'rgba(255,255,255,0.4)', fontSize: '0.85rem' }}>© 2026 Victoria Diagnostic Supplies Pty Ltd · Melbourne, Victoria · Australian owned</p>
           
-          <div className="footer__bottom-links" style={{ display: 'flex', gap: '1rem' }}>
+          <div className="footer__bottom-links" style={{ display: 'flex', gap: '1.2rem', fontSize: '0.85rem' }}>
+            <Link to="/terms" style={{ color: 'rgba(255,255,255,0.4)', textDecoration: 'none' }}>Terms & Conditions</Link>
           </div>
         </div>
       </div>

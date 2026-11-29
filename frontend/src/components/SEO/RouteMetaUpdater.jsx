@@ -53,6 +53,14 @@ const ROUTE_SEO_DATA = {
   '/account': {
     title: 'Trade Account Registration | Victoria Diagnostic Supplies',
     description: 'Open a B2B trade account with Victoria Diagnostic Supplies for 30-day payment terms, dedicated account pricing, and streamlined ordering.'
+  },
+  '/terms': {
+    title: 'Terms and Conditions | Victoria Diagnostic Supplies Pty Ltd',
+    description: 'Terms and conditions governing the supply, distribution, and delivery of medical consumables and diagnostic equipment by Victoria Diagnostic Supplies Pty Ltd.'
+  },
+  '/terms-and-conditions': {
+    title: 'Terms and Conditions | Victoria Diagnostic Supplies Pty Ltd',
+    description: 'Terms and conditions governing the supply, distribution, and delivery of medical consumables and diagnostic equipment by Victoria Diagnostic Supplies Pty Ltd.'
   }
 };
 
@@ -84,3 +92,4 @@ export default function RouteMetaUpdater() {
 
   return null;
 }
+

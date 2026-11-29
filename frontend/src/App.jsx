@@ -23,6 +23,7 @@ import Quality from './pages/Quality/Quality';
 import ARTGGuide from './pages/ARTGGuide/ARTGGuide';
 import Insights from './pages/Insights/Insights';
 import TradeAccount from './pages/TradeAccount/TradeAccount';
+import Terms from './pages/Terms/Terms';
 import AdminPortal from './pages/Admin/AdminPortal';
 import ScrollToTop from './components/ScrollToTop';
 import RouteMetaUpdater from './components/SEO/RouteMetaUpdater';
@@ -79,6 +80,8 @@ export default function App() {
             <Route path="/account" element={<TradeAccount />} />
             <Route path="/product/:id" element={<ProductDetail />} />
             <Route path="/request-quote" element={<RequestQuote />} />
+            <Route path="/terms" element={<Terms />} />
+            <Route path="/terms-and-conditions" element={<Navigate to="/terms" replace />} />
             <Route path="/success" element={<Success />} />
             {/* Operations & Admin Portal */}
             <Route path="/admin" element={<AdminPortal />} />
