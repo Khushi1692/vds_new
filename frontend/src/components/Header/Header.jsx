@@ -287,7 +287,7 @@ export default function Header() {
                     onClick={() => setDropdownOpen(false)}
                   >
                     <ShieldCheck size={17} className="header__dropdown-icon" />
-                    <span>Browse Catalog</span>
+                    <span>Browse Catalogue</span>
                   </Link>
 
                   <div className="header__dropdown-divider" />

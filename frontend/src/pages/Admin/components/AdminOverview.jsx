@@ -82,7 +82,7 @@ export default function AdminOverview({
           <div className="metric-body">
             <span className="metric-label">Order Volume (Ex GST)</span>
             <div className="metric-val">${(metrics.totalSubtotalExGst || 0).toLocaleString('en-AU', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</div>
-            <span className="metric-hint">Catalog catalog merchandise total</span>
+            <span className="metric-hint">Catalogue merchandise total</span>
           </div>
         </div>
 

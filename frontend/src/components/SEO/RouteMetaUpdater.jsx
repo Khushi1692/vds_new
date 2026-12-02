@@ -7,12 +7,12 @@ const ROUTE_SEO_DATA = {
     description: 'Victoria Diagnostic Supplies (VDS) supplies Australian hospitals, imaging centers, and clinics with TGA-compliant diagnostic equipment, ultrasound consumables, and medical essentials. Fast Australia-wide dispatch.'
   },
   '/products': {
-    title: 'Medical Consumables & Diagnostic Catalog | Victoria Diagnostic Supplies',
-    description: 'Browse our complete catalog of medical imaging consumables, ultrasound gel, examination couch paper, PPE, and clinical equipment.'
+    title: 'Medical Consumables & Diagnostic Catalogue | Victoria Diagnostic Supplies',
+    description: 'Browse our complete catalogue of medical imaging consumables, ultrasound gel, examination couch paper, PPE, and clinical equipment.'
   },
   '/catalog': {
-    title: 'Medical Consumables & Diagnostic Catalog | Victoria Diagnostic Supplies',
-    description: 'Browse our complete catalog of medical imaging consumables, ultrasound gel, examination couch paper, PPE, and clinical equipment.'
+    title: 'Medical Consumables & Diagnostic Catalogue | Victoria Diagnostic Supplies',
+    description: 'Browse our complete catalogue of medical imaging consumables, ultrasound gel, examination couch paper, PPE, and clinical equipment.'
   },
   '/request-quote': {
     title: 'Request a Clinical Supply Quote | Victoria Diagnostic Supplies',
@@ -61,6 +61,22 @@ const ROUTE_SEO_DATA = {
   '/terms-and-conditions': {
     title: 'Terms and Conditions | Victoria Diagnostic Supplies Pty Ltd',
     description: 'Terms and conditions governing the supply, distribution, and delivery of medical consumables and diagnostic equipment by Victoria Diagnostic Supplies Pty Ltd.'
+  },
+  '/delivery-supply-continuity-guide': {
+    title: 'Delivery and Supply Continuity Guide | Victoria Diagnostic Supplies',
+    description: 'Customer service guide for arranging routine replenishment, urgent local after-hours delivery, and managing backorders or disruptions.'
+  },
+  '/healthcare-supply-capability-statement': {
+    title: 'Healthcare Supply Capability Statement | Victoria Diagnostic Supplies',
+    description: 'Capability statement for Victoria Diagnostic Supplies Pty Ltd covering ultrasound, examination room, clinical paper supplies, and tender enquiries.'
+  },
+  '/product-quality-complaints-and-recalls-policy': {
+    title: 'Product Quality and Recall Policy | Victoria Diagnostic Supplies',
+    description: 'Product safety policy explaining how to report product issues, how VDS investigates suspected defects, and TGA market action coordination.'
+  },
+  '/supplier-code-and-ethical-sourcing-policy': {
+    title: 'Supplier Code of Conduct & Ethical Sourcing | Victoria Diagnostic Supplies',
+    description: 'Supplier requirements covering labour rights, workplace safety, integrity, product compliance, and Victorian health procurement standards.'
   }
 };
 

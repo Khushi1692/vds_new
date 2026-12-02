@@ -25,7 +25,7 @@ export default function AdminProducts({ token }) {
         headers: { Authorization: `Bearer ${token}` }
       });
       if (!res.ok) {
-        throw new Error('Failed to load product catalog');
+        throw new Error('Failed to load product catalogue');
       }
       const data = await res.json();
       setProducts(data);
@@ -196,7 +196,7 @@ export default function AdminProducts({ token }) {
             type="text"
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
-            placeholder="Search catalog by product name, SKU, ARTG #, or category..."
+            placeholder="Search catalogue by product name, SKU, ARTG #, or category..."
           />
           {searchTerm && (
             <button type="button" className="clear-btn" onClick={() => setSearchTerm('')}>
@@ -226,7 +226,7 @@ export default function AdminProducts({ token }) {
           className="header-refresh-btn"
           onClick={loadProducts}
           disabled={loading}
-          title="Refresh Catalog"
+          title="Refresh Catalogue"
         >
           <RefreshCw size={14} className={loading ? 'spinning-icon' : ''} />
           <span>Refresh</span>
@@ -327,7 +327,7 @@ export default function AdminProducts({ token }) {
                             type="button"
                             className="price-reset-icon-btn"
                             onClick={() => handleResetPrice(p.id)}
-                            title="Reset to original catalog price"
+                            title="Reset to original catalogue price"
                           >
                             ↺
                           </button>

@@ -108,5 +108,37 @@
     <priority>0.5</priority>
   </url>
 
+  <!-- Delivery and Supply Continuity Guide -->
+  <url>
+    <loc>https://vdsupplies.com.au/delivery-supply-continuity-guide</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <!-- Healthcare Supply Capability Statement -->
+  <url>
+    <loc>https://vdsupplies.com.au/healthcare-supply-capability-statement</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <!-- Product Quality, Complaints and Recalls Policy -->
+  <url>
+    <loc>https://vdsupplies.com.au/product-quality-complaints-and-recalls-policy</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <!-- Supplier Code and Ethical Sourcing Policy -->
+  <url>
+    <loc>https://vdsupplies.com.au/supplier-code-and-ethical-sourcing-policy</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
 </urlset>
 

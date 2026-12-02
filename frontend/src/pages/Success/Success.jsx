@@ -18,7 +18,7 @@ export default function Success() {
       <div className="container" style={{ textAlign: 'center', padding: '80px 20px', maxWidth: '640px', margin: '0 auto' }}>
         <CheckCircle2 size={68} style={{ color: '#4ade80', margin: '0 auto 20px' }} />
         
-        <h1 style={{ fontFamily: 'var(--font-heading, "Archivo", sans-serif)', fontSize: '2.2rem', marginBottom: '12px' }}>
+        <h1 style={{ fontFamily: 'var(--font-heading, "Archivo", sans-serif)', fontSize: '2.2rem', lineHeight: 1.25, marginBottom: '12px' }}>
           {isInvoice 
             ? 'Final Tax Invoice Request Received!' 
             : isQuote 
@@ -57,7 +57,7 @@ export default function Success() {
               <strong style={{ color: '#ffffff', display: 'block', marginBottom: '4px' }}>
                 Next Steps for Your Order:
               </strong>
-              Catalog prices were registered <strong>excluding GST and delivery charges</strong>. Our freight department is calculating the courier delivery fee specifically for your store location. An official <strong>Final Tax Invoice with GST and delivery charges itemised</strong> will be emailed directly to your accounts email.
+              Catalogue prices were registered <strong>excluding GST and delivery charges</strong>. Our freight department is calculating the courier delivery fee specifically for your store location. An official <strong>Final Tax Invoice with GST and delivery charges itemised</strong> will be emailed directly to your account&apos;s email.
             </div>
           </div>
         ) : isQuote ? (

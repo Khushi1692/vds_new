@@ -71,7 +71,7 @@ export default function ProductCard({
         <div className="product-card__bottom" style={{ paddingBottom: '12px' }}>
           {showPrice && (
             <div style={{ display: 'flex', flexDirection: 'column' }}>
-              <span className="product-card__price">{product.priceLabel?.split(' / ')[0]}</span>
+              <span className="product-card__price">{product.priceLabel?.split(' / ')[0]?.replace(/\s*Ex GST/i, '')}</span>
               {product.id === 'exam-bed-sheet-10' && (
                 <div style={{ fontSize: '12px', color: '#6b7280', marginTop: '4px', lineHeight: '1.4' }}>
                   <div style={{ fontWeight: '600' }}>Box of 100 bedsheets</div>
@@ -155,31 +155,55 @@ export default function ProductCard({
             >
               {isQuoteAdded ? 'Added ✓' : 'Quote'}
             </button>
-            <button 
-              className="product-card__action product-card__add-btn"
-              style={{ 
-                background: 'var(--color-primary-container, #2d5a88)', 
-                border: 'none', 
-                cursor: 'pointer', 
-                fontFamily: 'inherit', 
-                fontSize: '0.9rem', 
-                color: 'var(--color-on-primary, #ffffff)', 
-                display: 'flex', 
-                alignItems: 'center',
-                justifyContent: 'center',
-                padding: '6px 12px',
-                borderRadius: '4px',
-                fontWeight: '600',
-                whiteSpace: 'nowrap',
-                gap: '6px'
-              }}
-              onClick={(e) => {
-                e.preventDefault();
-                setShowModal(true);
-              }}
-            >
-              Add to Cart <ShoppingCart size={16} />
-            </button>
+            {product.price > 0 ? (
+              <button 
+                className="product-card__action product-card__add-btn"
+                style={{ 
+                  background: 'var(--color-primary-container, #2d5a88)', 
+                  border: 'none', 
+                  cursor: 'pointer', 
+                  fontFamily: 'inherit', 
+                  fontSize: '0.9rem', 
+                  color: 'var(--color-on-primary, #ffffff)', 
+                  display: 'flex', 
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  padding: '6px 12px',
+                  borderRadius: '4px',
+                  fontWeight: '600',
+                  whiteSpace: 'nowrap',
+                  gap: '6px'
+                }}
+                onClick={(e) => {
+                  e.preventDefault();
+                  setShowModal(true);
+                }}
+              >
+                Add to Cart <ShoppingCart size={16} />
+              </button>
+            ) : (
+              <Link
+                to={`/request-quote?product=${product.id}&qty=1`}
+                className="product-card__action product-card__add-btn"
+                style={{
+                  background: 'var(--color-primary-container, #2d5a88)',
+                  border: 'none',
+                  fontFamily: 'inherit',
+                  fontSize: '0.9rem',
+                  color: 'var(--color-on-primary, #ffffff)',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  padding: '6px 12px',
+                  borderRadius: '4px',
+                  fontWeight: '600',
+                  whiteSpace: 'nowrap',
+                  textDecoration: 'none'
+                }}
+              >
+                Enquire for Pricing
+              </Link>
+            )}
           </div>
         </div>
 

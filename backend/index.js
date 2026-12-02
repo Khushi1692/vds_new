@@ -2797,7 +2797,10 @@ app.put('/api/admin/products/:id', adminMiddleware, async (req, res) => {
         return res.status(400).json({ error: 'Invalid product price' });
       }
       product.price = parseFloat(parsedPrice.toFixed(2));
-      product.priceLabel = `$${product.price.toFixed(2)} Ex GST`;
+      const unitPart = product.priceLabel && product.priceLabel.includes(' / ')
+        ? ' / ' + product.priceLabel.split(' / ').slice(1).join(' / ').trim()
+        : '';
+      product.priceLabel = `$${product.price.toFixed(2)}${unitPart}`;
     }
 
     if (stockStatus !== undefined) product.stockStatus = stockStatus;

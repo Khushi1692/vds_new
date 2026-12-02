@@ -270,7 +270,7 @@ export default function AdminOrderSummaryCard({
                         type="button"
                         className="admin-price-reset-btn"
                         onClick={() => handleResetPrice(idx)}
-                        title="Reset back to catalog price"
+                        title="Reset back to catalogue price"
                       >
                         <RotateCcw size={11} />
                         <span>Reset</span>

@@ -192,7 +192,7 @@ export default function Catalog() {
             {/* Results Count bar */}
             <div className="catalog__results-bar">
               <span className="catalog__count">
-                {loading ? 'Loading catalog items...' : (
+                {loading ? 'Loading catalogue items...' : (
                   <>{filtered.length} of {products.length} product lines</>
                 )}
               </span>

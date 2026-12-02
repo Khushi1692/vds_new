@@ -242,7 +242,7 @@ export default function OrderHistory() {
             <h3>No orders placed yet</h3>
             <p>You haven't requested any tax invoices or placed orders yet.</p>
             <Button as={Link} to="/products" variant="primary">
-              Browse Diagnostic Catalog
+              Browse Diagnostic Catalogue
             </Button>
           </div>
         ) : (

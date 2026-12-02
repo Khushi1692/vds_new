@@ -173,7 +173,7 @@ export default function Checkout() {
         <div className="checkout-container" style={{ textAlign: 'center', padding: '80px 0' }}>
           <h2>Your Cart is Empty</h2>
           <p style={{ color: 'var(--ink-soft)', margin: '12px 0 24px' }}>
-            There are no items to checkout. Add medical supplies from our catalog first.
+            There are no items to checkout. Add medical supplies from our catalogue first.
           </p>
           <Button as={Link} to="/products" variant="primary" icon={ArrowLeft}>
             Browse Range

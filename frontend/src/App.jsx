@@ -24,6 +24,7 @@ import ARTGGuide from './pages/ARTGGuide/ARTGGuide';
 import Insights from './pages/Insights/Insights';
 import TradeAccount from './pages/TradeAccount/TradeAccount';
 import Terms from './pages/Terms/Terms';
+import PolicyPage from './pages/Policies/PolicyPage';
 import AdminPortal from './pages/Admin/AdminPortal';
 import ScrollToTop from './components/ScrollToTop';
 import RouteMetaUpdater from './components/SEO/RouteMetaUpdater';
@@ -82,6 +83,10 @@ export default function App() {
             <Route path="/request-quote" element={<RequestQuote />} />
             <Route path="/terms" element={<Terms />} />
             <Route path="/terms-and-conditions" element={<Navigate to="/terms" replace />} />
+            <Route path="/delivery-supply-continuity-guide" element={<PolicyPage policyKey="delivery-continuity" />} />
+            <Route path="/healthcare-supply-capability-statement" element={<PolicyPage policyKey="capability-statement" />} />
+            <Route path="/product-quality-complaints-and-recalls-policy" element={<PolicyPage policyKey="quality-recall-policy" />} />
+            <Route path="/supplier-code-and-ethical-sourcing-policy" element={<PolicyPage policyKey="supplier-code" />} />
             <Route path="/success" element={<Success />} />
             {/* Operations & Admin Portal */}
             <Route path="/admin" element={<AdminPortal />} />

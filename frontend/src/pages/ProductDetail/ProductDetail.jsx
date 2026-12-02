@@ -156,7 +156,7 @@ export default function ProductDetail() {
             <p className="pd__tagline">{product.tagline}</p>
 
             <div className="pd__price-row" style={{ display: 'flex', flexDirection: 'column' }}>
-              <span className="pd__price">{product.priceLabel?.split(' / ')[0]}</span>
+              <span className="pd__price">{product.priceLabel?.split(' / ')[0]?.replace(/\s*Ex GST/i, '')}</span>
               {product.id === 'exam-bed-sheet-10' && (
                 <div style={{ fontSize: '14px', color: '#6b7280', marginTop: '8px', lineHeight: '1.5' }}>
                   <div style={{ fontWeight: '600' }}>Box of 100 bedsheets</div>
@@ -212,9 +212,14 @@ export default function ProductDetail() {
             </div>
 
             <div className="pd__meta-row">
-              {product.liveStock && (
+              {product.liveStock > 0 && (
                 <span className="pd__meta-tag pd__meta-tag--stock">
                   🟢 {product.liveStock} units physically in stock
+                </span>
+              )}
+              {product.price === 0 && (
+                <span className="pd__meta-tag pd__meta-tag--stock">
+                  Contact Victoria Diagnostic Supplies for pricing and availability
                 </span>
               )}
             </div>
@@ -237,18 +242,20 @@ export default function ProductDetail() {
                   </select>
                 </div>
                 <div className="pd__buttons-row" style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap' }}>
-                  <Button
-                    onClick={handleAddToCart}
-                    variant="primary"
-                    size="lg"
-                    iconRight={ShoppingCart}
-                  >
-                    Add to Cart
-                  </Button>
+                  {product.price > 0 && (
+                    <Button
+                      onClick={handleAddToCart}
+                      variant="primary"
+                      size="lg"
+                      iconRight={ShoppingCart}
+                    >
+                      Add to Cart
+                    </Button>
+                  )}
                   <Button
                     as={Link}
                     to={`/request-quote?product=${product.id}&qty=${quantity}`}
-                    variant="secondary"
+                    variant={product.price > 0 ? 'secondary' : 'primary'}
                     size="lg"
                     iconRight={ArrowRight}
                   >

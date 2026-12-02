@@ -1034,7 +1034,7 @@ export default function AdminCompanies({
                 <button
                   type="button"
                   onClick={() => {
-                    const fullBrief = `Victoria Diagnostic Supplies - Trade Partner Portal\nAccount: ${createdCredentials.companyName}\nContact: ${createdCredentials.contactName}\nPortal URL: ${createdCredentials.loginUrl}\nEmail: ${createdCredentials.email}\nPassword: ${createdCredentials.password}\n\nYou can log in immediately to view trade catalog pricing and submit purchase orders.`;
+                    const fullBrief = `Victoria Diagnostic Supplies - Trade Partner Portal\nAccount: ${createdCredentials.companyName}\nContact: ${createdCredentials.contactName}\nPortal URL: ${createdCredentials.loginUrl}\nEmail: ${createdCredentials.email}\nPassword: ${createdCredentials.password}\n\nYou can log in immediately to view trade catalogue pricing and submit purchase orders.`;
                     copyToClipboard(fullBrief, 'all');
                   }}
                   style={{

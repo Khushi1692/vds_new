@@ -68,68 +68,107 @@ export default function Footer() {
     <footer className="footer">
       <div className="footer__main container">
         <div className="footer__brand">
-          <Link to="/" className="footer__logo" style={{ textDecoration: 'none' }}>
-            <img src={logoImg} alt="Victoria Diagnostic Supplies" style={{ height: '40px', marginBottom: '1.2rem', filter: 'drop-shadow(0 4px 14px rgba(28, 77, 128, 0.5))' }} />
+          <Link to="/" className="footer__logo" aria-label="Victoria Diagnostic Supplies Home">
+            <img src={logoImg} alt="Victoria Diagnostic Supplies" className="footer__logo-img" />
+            <div className="footer__brand-text">
+              <span className="footer__brand-title">VICTORIA DIAGNOSTIC SUPPLIES</span>
+              <span className="footer__brand-subtitle">AUSTRALIA</span>
+            </div>
           </Link>
-          <p className="footer__tagline" style={{ maxWidth: '320px', color: 'rgba(255,255,255,0.7)', fontSize: '0.85rem', lineHeight: 1.6, marginBottom: '1.5rem' }}>
+          <p className="footer__tagline">
             Victoria Diagnostic Supplies acknowledge the Traditional Owners of Country throughout Australia and recognise their continuing connection to land, waters and community. We pay our respect to them and their cultures and to Elders past and present.
           </p>
-          <div className="footer__social" style={{ display: 'flex', gap: '0.8rem' }}>
-            <a href="https://www.linkedin.com/company/victoria-diagnostic-supplies-pty-ltd/" target="_blank" rel="noopener noreferrer" style={{ color: 'rgba(255,255,255,0.7)' }}><LinkedinIcon style={{ width: 18, height: 18 }} /></a>
-            <a href="https://www.instagram.com/victoria_diagnostic_supplies?cplk=MTV4OXY2bW5qajMzeg%3D%3D" target="_blank" rel="noopener noreferrer" style={{ color: 'rgba(255,255,255,0.7)' }}><InstagramIcon style={{ width: 18, height: 18 }} /></a>
-            <a href="https://www.facebook.com/share/16MVeFJgTSq/" target="_blank" rel="noopener noreferrer" style={{ color: 'rgba(255,255,255,0.7)' }}><FacebookIcon style={{ width: 18, height: 18 }} /></a>
-            <a href="https://wa.me/61422228496" target="_blank" rel="noopener noreferrer" style={{ color: 'rgba(255,255,255,0.7)' }}><WhatsappIcon style={{ width: 18, height: 18 }} /></a>
+          <div className="footer__social">
+            <a
+              href="https://www.linkedin.com/company/victoria-diagnostic-supplies-pty-ltd/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="footer__social-link"
+              aria-label="LinkedIn"
+            >
+              <LinkedinIcon style={{ width: 16, height: 16 }} />
+            </a>
+            <a
+              href="https://www.instagram.com/victoria_diagnostic_supplies?cplk=MTV4OXY2bW5qajMzeg%3D%3D"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="footer__social-link"
+              aria-label="Instagram"
+            >
+              <InstagramIcon style={{ width: 16, height: 16 }} />
+            </a>
+            <a
+              href="https://www.facebook.com/share/16MVeFJgTSq/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="footer__social-link"
+              aria-label="Facebook"
+            >
+              <FacebookIcon style={{ width: 16, height: 16 }} />
+            </a>
+            <a
+              href="https://wa.me/61422228496"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="footer__social-link"
+              aria-label="WhatsApp"
+            >
+              <WhatsappIcon style={{ width: 16, height: 16 }} />
+            </a>
           </div>
         </div>
 
         <div className="footer__col">
-          <h5 className="footer__col-title" style={{ color: 'rgba(255,255,255,0.4)', textTransform: 'uppercase', letterSpacing: '0.1em', fontSize: '0.75rem', marginBottom: '1.2rem' }}>RANGE</h5>
+          <h5 className="footer__col-title">PROCUREMENT AND TENDERS</h5>
           <ul className="footer__list">
-            <li><Link to="/products?cat=Medical%20Imaging%20Consumables">Medical Imaging Consumables</Link></li>
-            <li><Link to="/products?cat=Infection%20Prevention">Infection Prevention</Link></li>
-            <li><Link to="/products?cat=Furniture%20and%20Patient%20Transfer">Furniture and Patient Transfer</Link></li>
-            <li><Link to="/products?cat=Medical%20Equipment">Medical Equipment</Link></li>
-            <li><Link to="/products?cat=Everyday%20Paper%20Supplies">Everyday Paper Supplies</Link></li>
+            <li><Link to="/delivery-supply-continuity-guide">Delivery &amp; Supply Continuity Guide</Link></li>
+            <li><Link to="/healthcare-supply-capability-statement">Healthcare Supply Capability Statement</Link></li>
+            <li><Link to="/product-quality-complaints-and-recalls-policy">Product Quality &amp; Recall Policy</Link></li>
+            <li><Link to="/supplier-code-and-ethical-sourcing-policy">Supplier Code &amp; Ethical Sourcing</Link></li>
           </ul>
         </div>
 
         <div className="footer__col">
-          <h5 className="footer__col-title" style={{ color: 'rgba(255,255,255,0.4)', textTransform: 'uppercase', letterSpacing: '0.1em', fontSize: '0.75rem', marginBottom: '1.2rem' }}>COMPANY</h5>
+          <h5 className="footer__col-title">COMPANY</h5>
           <ul className="footer__list">
             <li><Link to="/about">About VDS</Link></li>
             <li><Link to="/why-vds">Why VDS</Link></li>
-            <li><Link to="/quality">Quality & ARTG</Link></li>
+            <li><Link to="/quality">Quality &amp; ARTG</Link></li>
             <li><Link to="/procurement">Smart procurement</Link></li>
             <li><Link to="/insights">Insights</Link></li>
-            <li><Link to="/terms">Terms & Conditions</Link></li>
           </ul>
         </div>
 
         <div className="footer__col">
-          <h5 className="footer__col-title" style={{ color: 'rgba(255,255,255,0.4)', textTransform: 'uppercase', letterSpacing: '0.1em', fontSize: '0.75rem', marginBottom: '1.2rem' }}>GET IN TOUCH</h5>
-          <ul className="footer__list footer__list--contact">
-            <li><Link to="/request-quote">Contact & quotes</Link></li>
-            <li><Link to="/support">Ordering & delivery</Link></li>
+          <h5 className="footer__col-title">GET IN TOUCH</h5>
+          <ul className="footer__list">
+            <li><Link to="/request-quote">Contact &amp; quotes</Link></li>
+            <li><Link to="/support">Ordering &amp; delivery</Link></li>
             <li><Link to="/account">Trade account</Link></li>
-            <li style={{ marginTop: '1rem', fontFamily: 'var(--font-family-mono)', color: 'rgba(255,255,255,0.7)', fontSize: '0.9rem' }}>
-              0422 228 496
+          </ul>
+          <ul className="footer__list footer__list--contact">
+            <li>
+              <Phone size={14} />
+              <a href="tel:0422228496" className="footer__contact-mono">0422 228 496</a>
             </li>
-            <li style={{ fontFamily: 'var(--font-family-mono)', color: 'rgba(255,255,255,0.7)', fontSize: '0.9rem' }}>
-              info@vdsupplies.com.au
+            <li>
+              <Mail size={14} />
+              <a href="mailto:info@vdsupplies.com.au" className="footer__contact-mono">info@vdsupplies.com.au</a>
             </li>
-            <li style={{ marginTop: '0.8rem', color: 'rgba(255,255,255,0.6)', fontSize: '0.9rem', lineHeight: 1.5 }}>
-              16 Welsh Cres, Clyde North VIC 3978
+            <li className="footer__contact-address">
+              <MapPin size={14} />
+              <span>16 Welsh Cres, Clyde North VIC 3978</span>
             </li>
           </ul>
         </div>
       </div>
 
       <div className="footer__bottom">
-        <div className="container footer__bottom-inner" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', borderTop: '1px solid rgba(255,255,255,0.05)', paddingTop: '1.5rem', paddingBottom: '2rem' }}>
-          <p style={{ color: 'rgba(255,255,255,0.4)', fontSize: '0.85rem' }}>© 2026 Victoria Diagnostic Supplies Pty Ltd · Melbourne, Victoria · Australian owned</p>
-          
-          <div className="footer__bottom-links" style={{ display: 'flex', gap: '1.2rem', fontSize: '0.85rem' }}>
-            <Link to="/terms" style={{ color: 'rgba(255,255,255,0.4)', textDecoration: 'none' }}>Terms & Conditions</Link>
+        <div className="container footer__bottom-inner">
+          <p>© 2026 Victoria Diagnostic Supplies Pty Ltd · Melbourne, Victoria · Australian owned</p>
+          <div className="footer__bottom-links">
+            <Link to="/terms">Terms &amp; Conditions</Link>
+            <Link to="/products">Product Range</Link>
           </div>
         </div>
       </div>
