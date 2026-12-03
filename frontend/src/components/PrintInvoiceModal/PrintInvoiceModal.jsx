@@ -1,5 +1,6 @@
 import React from 'react';
 import { Printer, X, Download, Building2, CheckCircle2 } from 'lucide-react';
+import logoImg from '../../assets/vds-full-logo.png';
 import './PrintInvoiceModal.css';
 
 export default function PrintInvoiceModal({ order, onClose }) {
@@ -48,6 +49,7 @@ export default function PrintInvoiceModal({ order, onClose }) {
       <html>
         <head>
           <meta charset="utf-8" />
+          <base href="${window.location.origin}/" />
           <title>Official Tax Invoice - ${invoiceNum} - Victoria Diagnostic Supplies</title>
           <style>
             @page {
@@ -81,6 +83,13 @@ export default function PrintInvoiceModal({ order, onClose }) {
               border-bottom: 3px solid #0f172a;
               padding-bottom: 16px;
               margin-bottom: 20px;
+            }
+            .invoice-brand-logo {
+              height: 50px;
+              width: auto;
+              display: block;
+              margin-bottom: 10px;
+              object-fit: contain;
             }
             .brand-logo-title h2 {
               font-size: 20px;
@@ -328,13 +337,14 @@ export default function PrintInvoiceModal({ order, onClose }) {
           <div className="invoice-doc-header">
             <div className="doc-brand">
               <div className="brand-logo-title">
+                <img src={logoImg} alt="Victoria Diagnostic Supplies" className="invoice-brand-logo" />
                 <h2>VICTORIA DIAGNOSTIC SUPPLIES</h2>
                 <span className="pty-ltd">PTY LTD</span>
               </div>
               <div className="brand-details">
                 <p><strong>ABN:</strong> 84 123 456 789</p>
                 <p>16 Welsh Cres, Clyde North VIC 3978</p>
-                <p>Orders: 0422 228 496 · info@vdsupplies.com.au</p>
+                <p>Phone: 0422 228 496 · info@vdsupplies.com.au</p>
               </div>
             </div>
 
@@ -351,7 +361,7 @@ export default function PrintInvoiceModal({ order, onClose }) {
                     <td>{order.orderId}</td>
                   </tr>
                   <tr>
-                    <th>Date:</th>
+                    <th>Issue Date:</th>
                     <td>{formattedDate}</td>
                   </tr>
                   <tr>

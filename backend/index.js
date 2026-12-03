@@ -1294,8 +1294,7 @@ function generateFinalTaxInvoiceEmailHTML({
           </div>
           <div style="text-align: right;">
             <div style="font-size: 18px; font-weight: 700; color: #38bdf8;">${displayInvoiceNum}</div>
-            <div style="font-size: 12px; color: #94a3b8;">Date: ${formattedDate}</div>
-            <div style="font-size: 12px; color: #fbbf24; font-weight: 600; margin-top: 4px;">Terms: Net 14 Days</div>
+            <div style="font-size: 12px; color: #94a3b8;">Issue Date: ${formattedDate}</div>
           </div>
         </div>
 
