@@ -144,9 +144,9 @@ export default function Catalog() {
             <div className="crumbs" style={{ display: 'flex', gap: '8px', marginBottom: '24px', fontSize: '13px', fontFamily: 'var(--font-family-mono)', color: 'var(--ink-soft)' }}>
                <Link to="/" style={{ color: 'inherit', textDecoration: 'none' }}>Home</Link>
                <span>/</span>
-               <span style={{ color: 'var(--ink)' }}>Range</span>
+               <span style={{ color: 'var(--ink)' }}>Products</span>
             </div>
-            <h1 className="catalog__h1">The range</h1>
+            <h1 className="catalog__h1">Products</h1>
             <p className="catalog__lead">
               Radiology and clinical consumables, imported direct. Every line comes with its regulatory details before you order.
             </p>

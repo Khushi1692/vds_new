@@ -44,7 +44,7 @@ export default function Home() {
     if (meta) {
       meta.setAttribute(
         'content',
-        'Medical consumables and radiology equipment supplied to Australian clinics, hospitals and imaging departments — with manufacturer relationships behind the range for anything more specific.'
+        'Medical consumables and radiology equipment supplied to Australian clinics, hospitals and imaging departments — with manufacturer relationships behind our products for anything more specific.'
       );
     }
   }, []);
@@ -161,7 +161,7 @@ export default function Home() {
                   Request a quote
                 </Button>
                 <Button as={Link} to="/products" variant="secondary" size="lg">
-                  Browse the range
+                  Browse Products
                 </Button>
               </div>
               
@@ -191,7 +191,7 @@ export default function Home() {
                 }}
               >
                 <svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="5" fill="none" stroke="currentColor" strokeWidth="1.6"/><path d="M11 11l3.5 3.5" stroke="currentColor" strokeWidth="1.6"/></svg>
-                <label htmlFor="hq" className="sr-only">Search the range</label>
+                <label htmlFor="hq" className="sr-only">Search products</label>
                 <input id="hq" type="text" placeholder="What do you need? Try “probe disinfection”" autoComplete="off" />
                 <button type="submit" className="hero-search-btn">Search</button>
               </form>
@@ -239,12 +239,12 @@ export default function Home() {
         {/* ── Interactive Clinical Suite 360° Showroom ── */}
         <InteractiveRoom dbProducts={allProducts} />
 
-        {/* ── The Range (Categories) Section ── */}
+        {/* ── Products (Categories) Section ── */}
         <section className="home__section featured-section">
           <div className="container">
             <div className="home__section-header">
               <div>
-                <span className="section-badge">The range</span>
+                <span className="section-badge">Products</span>
                 <h2 className="home__section-title" style={{ marginBottom: 0 }}>What we supply</h2>
               </div>
               <Button as={Link} to="/products" variant="outline" size="sm" iconRight={ArrowRight}>

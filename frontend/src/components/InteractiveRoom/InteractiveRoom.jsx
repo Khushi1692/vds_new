@@ -108,8 +108,8 @@ const ROOM_HOTSPOTS = [
     name: 'Ultrasound Gel 5L',
     category: 'Medical Imaging Consumables',
     catGroup: 'imaging',
-    sku: 'GEL-5L-CUB',
-    price: '$34.50 / 5L Cubitainer',
+    sku: 'US-GEL-5L',
+    price: '$191.00 / Box of 4',
     artg: 'ARTG 530981',
     tagline: 'Bulk supply cubitainer with free 250ml dispensing bottle included',
     image: '/images/ultrasound_gel_5L.webp',
@@ -284,7 +284,7 @@ export default function InteractiveRoom({ dbProducts = [] }) {
           </div>
 
           <h2 className="room-header__title">
-            Explore our range in a real clinic setting
+            Explore our products in a real clinic setting
           </h2>
 
           <p className="room-header__subtitle">

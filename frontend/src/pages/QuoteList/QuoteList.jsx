@@ -63,7 +63,7 @@ export default function QuoteList() {
           <h2>Your quote list is empty</h2>
           <p>Looks like you haven't added anything to your quote list yet.</p>
           <Button as={Link} to="/products" variant="primary" icon={ArrowLeft}>
-            Browse the range
+            Browse Products
           </Button>
         </div>
       </main>

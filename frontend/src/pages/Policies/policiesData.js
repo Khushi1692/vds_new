@@ -444,6 +444,111 @@ export const POLICIES_DATA = {
         ]
       }
     ]
+  },
+
+  'privacy-policy': {
+    slug: '/privacy-policy',
+    badge: 'Customer Privacy',
+    title: 'Privacy Policy',
+    version: 'v1.0',
+    lead: 'Victoria Diagnostic Supplies Pty Ltd (VDS) supplies medical equipment and consumables to Australian clinics and healthcare organisations. This policy explains how we handle information about individuals, including staff who buy, receive or service products on behalf of a clinic.',
+    sections: [
+      {
+        id: 'collection-and-use',
+        title: 'Collection and use of information',
+        blocks: [
+          {
+            type: 'subitems',
+            items: [
+              {
+                heading: 'Enquiries, quotes and orders',
+                text: 'When you contact us, we may collect your name, role, organisation, work email, phone number and the details of your enquiry. For an order, we may also collect billing and delivery addresses, purchase orders, invoice and payment references, delivery instructions and the name of the person who accepts delivery. We use these details to quote, supply goods, organise delivery, reconcile payments and answer questions.'
+              },
+              {
+                heading: 'Where the information comes from',
+                text: 'We collect information through our website, email, phone, social media, business messaging and in-person conversations. Your clinic may nominate you as its purchasing or after-hours delivery contact. A courier may give us delivery confirmation, and a manufacturer may send us a service report. We use those details for the transaction or service concerned.'
+              },
+              {
+                heading: 'Your choices',
+                text: 'You can make a general product enquiry anonymously or use another name where lawful and practicable. To give a personalised quote, deliver an order or investigate a warranty claim, we may need contact, delivery or product details. Without them we may be unable to complete that request.'
+              },
+              {
+                heading: 'Comparing invoices',
+                text: 'If you send another supplier’s invoice for a price comparison, please remove bank details, unrelated staff details and any patient information. We use the relevant product, quantity and price information to prepare your comparison.'
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'product-support-information-sharing',
+        title: 'Product support and information sharing',
+        blocks: [
+          {
+            type: 'subitems',
+            items: [
+              {
+                heading: 'Repairs, complaints and recalls',
+                text: 'We may link an order or service contact to a batch number, device serial number, fault description, photograph or service history. This helps us assess a warranty claim, trace affected stock, investigate incidents and reach the right clinic during a recall. We may provide relevant details to a repairer, manufacturer or the Therapeutic Goods Administration where necessary and lawful.'
+              },
+              {
+                heading: 'Patient information',
+                text: 'Routine orders and quotes do not require patient names, scans or clinical records. Before sending equipment, screenshots or demonstration videos, remove patient identifiers, including names embedded in images or device files. If a safety report genuinely requires identifiable health information, contact us first to agree on a secure transfer method. We limit collection to what is necessary and obtain consent unless the law permits or requires another basis.'
+              },
+              {
+                heading: 'Information received by mistake',
+                text: 'If you send patient information accidentally, contact us promptly. We restrict access and assess whether we may lawfully keep it. Where lawful and reasonable, we securely delete or de-identify information we could not lawfully have collected. We handle identifiable health information in Victoria in accordance with the Health Records Act 2001 (Vic).'
+              },
+              {
+                heading: 'Who receives customer details',
+                text: 'A courier may receive a recipient’s name, delivery address, phone number and access instructions. Accounting and payment providers may handle billing details. Website, email and IT providers may process information to operate our systems. We may share relevant records with professional advisers, insurers or authorities when needed for a claim or legal obligation. We limit each disclosure to the purpose it serves.'
+              },
+              {
+                heading: 'Overseas recipients',
+                text: 'An overseas manufacturer or repairer may need fault details to assess equipment. We use a case reference and de-identified material where practicable. Where we use cloud hosting, email, payment or authentication providers, or coordinate technical support with overseas manufacturers or service partners, data may be processed in Australia or overseas jurisdictions (such as the United States or manufacturing regions). If identifiable information must be disclosed overseas, we take reasonable steps to protect it as required by applicable law.'
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'security-marketing-and-rights',
+        title: 'Security, marketing and your rights',
+        blocks: [
+          {
+            type: 'subitems',
+            items: [
+              {
+                heading: 'Website and messages',
+                text: 'When you use our website, technical records may include your IP address, browser type, pages requested and time of access. We use server logs and browser storage (such as local storage for your shopping cart, quote list and sign-in session) to operate and secure the site, alongside essential service providers for card payments (Stripe) and optional sign-in (Google). We do not use third-party advertising trackers on the website, and you can manage or clear browser storage through your browser settings. In a business messaging group, other members may see your number and posts. Use a direct message for order details.'
+              },
+              {
+                heading: 'Marketing preferences',
+                text: 'We send promotional emails or messages with express consent or where consent can lawfully be inferred. Each identifies VDS and provides a way to unsubscribe. Use that option or email us. We action requests within five working days. You may still receive invoices, delivery updates and product safety notices relevant to you.'
+              },
+              {
+                heading: 'Storage, retention and incidents',
+                text: 'We keep customer records in business systems and, where needed, paper files. We limit access to people who need it for their work and take reasonable technical and organisational steps to prevent misuse, loss and unauthorised access, change or disclosure. We retain records for their purpose and any applicable tax, warranty, traceability and legal requirements. Once no longer needed, we take reasonable steps to destroy or de-identify them unless retention is required by law. If information is compromised, we contain and assess the incident and notify affected people and regulators when required.'
+              },
+              {
+                heading: 'Access and correction',
+                text: 'Email info@vdsupplies.com.au with the records you want to see or the correction you want made. We may verify your identity and aim to respond within 30 days. There is no fee to request access or correction, or to make a correction. We explain any lawful access charge in advance. If we refuse, we give written reasons where lawful and explain your options, including asking us to attach a statement to a disputed record.'
+              },
+              {
+                heading: 'Privacy enquiries and complaints',
+                text: 'Email the Director at info@vdsupplies.com.au with “Privacy” in the subject line. Tell us what happened and how you would like it resolved. We will acknowledge your complaint, review relevant records and aim to provide a written outcome within 30 days. If we need longer, we will let you know. If unresolved, you can contact the Office of the Australian Information Commissioner at oaic.gov.au where it has jurisdiction, or Victoria’s Health Complaints Commissioner at hcc.vic.gov.au about health information. A free copy of this policy is available on request.'
+              }
+            ]
+          },
+          {
+            type: 'callout',
+            heading: 'Privacy contact',
+            text: 'For access requests, corrections or privacy enquiries, email the Director with “Privacy” in the subject line.',
+            showContact: true
+          }
+        ]
+      }
+    ]
   }
 };
 

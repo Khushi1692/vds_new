@@ -114,7 +114,7 @@ export default function Header() {
             className={({ isActive }) => `header__link ${isActive ? 'header__link--active' : ''}`}
             onClick={() => setMobileOpen(false)}
           >
-            Range
+            Products
           </NavLink>
           <NavLink
             to="/industries"

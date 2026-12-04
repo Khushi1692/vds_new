@@ -27,7 +27,7 @@ export default function Categories() {
             <span className="categories-page__badge">Browse by Category</span>
             <h1 className="categories-page__title">Product Categories</h1>
             <p className="categories-page__subtitle">
-              Explore our full range of radiology and medical supplies, organised by department need.
+              Explore our radiology and medical products, organised by department need.
               Find exactly what your facility requires.
             </p>
           </div>

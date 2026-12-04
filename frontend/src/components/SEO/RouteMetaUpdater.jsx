@@ -77,6 +77,14 @@ const ROUTE_SEO_DATA = {
   '/supplier-code-and-ethical-sourcing-policy': {
     title: 'Supplier Code of Conduct & Ethical Sourcing | Victoria Diagnostic Supplies',
     description: 'Supplier requirements covering labour rights, workplace safety, integrity, product compliance, and Victorian health procurement standards.'
+  },
+  '/privacy-policy': {
+    title: 'Privacy Policy | Victoria Diagnostic Supplies Pty Ltd',
+    description: 'Customer privacy policy explaining how Victoria Diagnostic Supplies Pty Ltd collects, uses, shares and protects personal and business contact information.'
+  },
+  '/privacy': {
+    title: 'Privacy Policy | Victoria Diagnostic Supplies Pty Ltd',
+    description: 'Customer privacy policy explaining how Victoria Diagnostic Supplies Pty Ltd collects, uses, shares and protects personal and business contact information.'
   }
 };
 

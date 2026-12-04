@@ -31,7 +31,8 @@ const positioningPad = {
   images: [
     '/images/products/us-positioning-pad_main.webp',
     '/images/products/us-positioning-pad_alt1.webp',
-    '/images/products/us-positioning-pad_alt2.webp'
+    '/images/products/us-positioning-pad_alt2.webp',
+    '/images/products/us-positioning-pad_alt3.webp'
   ],
   featured: true,
 };

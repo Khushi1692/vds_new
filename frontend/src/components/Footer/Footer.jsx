@@ -168,7 +168,7 @@ export default function Footer() {
           <p>© 2026 Victoria Diagnostic Supplies Pty Ltd · Melbourne, Victoria · Australian owned</p>
           <div className="footer__bottom-links">
             <Link to="/terms">Terms &amp; Conditions</Link>
-            <Link to="/products">Product Range</Link>
+            <Link to="/privacy-policy">Privacy Policy</Link>
           </div>
         </div>
       </div>

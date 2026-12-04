@@ -116,7 +116,8 @@ export default function ProductCard({
               )}
               {product.id === 'us-gel-5l' && (
                 <div style={{ fontSize: '12px', color: '#6b7280', marginTop: '4px', lineHeight: '1.4' }}>
-                  5+ cartons: 10% off – $42.99
+                  <div style={{ fontWeight: '600' }}>Box of 4 (4 × 5L)</div>
+                  <div>$47.75 per 5L · 5+ boxes: 10% off – $171.90</div>
                 </div>
               )}
               {product.id === 'med-warming-cabinet' && (

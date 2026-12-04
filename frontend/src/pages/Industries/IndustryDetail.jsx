@@ -73,7 +73,7 @@ export default function IndustryDetail() {
         <div className="container">
           <div className="shead">
             <h2>Lines for {industry.name.toLowerCase()}</h2>
-            <Link className="btn" to="/products">Full range <span className="arr">→</span></Link>
+            <Link className="btn" to="/products">All Products <span className="arr">→</span></Link>
           </div>
           
           {loading ? (

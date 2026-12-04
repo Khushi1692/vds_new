@@ -83,6 +83,8 @@ export default function App() {
             <Route path="/request-quote" element={<RequestQuote />} />
             <Route path="/terms" element={<Terms />} />
             <Route path="/terms-and-conditions" element={<Navigate to="/terms" replace />} />
+            <Route path="/privacy-policy" element={<PolicyPage policyKey="privacy-policy" />} />
+            <Route path="/privacy" element={<Navigate to="/privacy-policy" replace />} />
             <Route path="/delivery-supply-continuity-guide" element={<PolicyPage policyKey="delivery-continuity" />} />
             <Route path="/healthcare-supply-capability-statement" element={<PolicyPage policyKey="capability-statement" />} />
             <Route path="/product-quality-complaints-and-recalls-policy" element={<PolicyPage policyKey="quality-recall-policy" />} />

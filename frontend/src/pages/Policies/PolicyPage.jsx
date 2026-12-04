@@ -106,8 +106,12 @@ export default function PolicyPage({ policyKey }) {
         <div className="container">
           <div className="crumbs">
             <Link to="/">Home</Link>
-            <span>/</span>
-            <Link to="/procurement">Procurement &amp; Tenders</Link>
+            {policyKey !== 'privacy-policy' && (
+              <>
+                <span>/</span>
+                <Link to="/procurement">Procurement &amp; Tenders</Link>
+              </>
+            )}
             <span>/</span>
             <span>{policy.title}</span>
           </div>
@@ -149,6 +153,9 @@ export default function PolicyPage({ policyKey }) {
                 </Link>
               ))}
               <Link to="/terms">Terms &amp; Conditions</Link>
+              <Link to="/privacy-policy" className={policyKey === 'privacy-policy' ? 'is-active' : ''}>
+                Privacy Policy
+              </Link>
             </nav>
           </div>
         </aside>

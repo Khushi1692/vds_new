@@ -176,7 +176,7 @@ export default function Checkout() {
             There are no items to checkout. Add medical supplies from our catalogue first.
           </p>
           <Button as={Link} to="/products" variant="primary" icon={ArrowLeft}>
-            Browse Range
+            Browse Products
           </Button>
         </div>
       </main>
