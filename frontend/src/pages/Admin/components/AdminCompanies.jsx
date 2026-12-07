@@ -6,6 +6,7 @@ import {
 } from 'lucide-react';
 import { getApiUrl } from '../../../config/api';
 import AddressAutocomplete from '../../../components/AddressAutocomplete/AddressAutocomplete';
+import StoreEmailsInput from '../../../components/StoreEmailsInput/StoreEmailsInput';
 
 export default function AdminCompanies({ 
   companies, 
@@ -615,12 +616,11 @@ export default function AdminCompanies({
                 />
               </div>
               <div className="form-field">
-                <label>Store Email Address</label>
-                <input
-                  type="email"
+                <label>Store Email Address(es)</label>
+                <StoreEmailsInput
                   value={addingStoreToCompany.email || ''}
-                  onChange={(e) => setAddingStoreToCompany({ ...addingStoreToCompany, email: e.target.value })}
-                  placeholder="e.g. clinic.receiving@example.com.au"
+                  onChange={(val) => setAddingStoreToCompany({ ...addingStoreToCompany, email: val })}
+                  placeholder="Add email & press Enter (e.g. clinic.receiving@example.com.au)"
                 />
               </div>
 
@@ -681,15 +681,14 @@ export default function AdminCompanies({
                 />
               </div>
               <div className="form-field">
-                <label>Store Email Address</label>
-                <input
-                  type="email"
+                <label>Store Email Address(es)</label>
+                <StoreEmailsInput
                   value={editingStore.store.email || ''}
-                  onChange={(e) => setEditingStore({
+                  onChange={(val) => setEditingStore({
                     ...editingStore,
-                    store: { ...editingStore.store, email: e.target.value }
+                    store: { ...editingStore.store, email: val }
                   })}
-                  placeholder="e.g. clinic.receiving@example.com.au"
+                  placeholder="Add email & press Enter (e.g. clinic.receiving@example.com.au)"
                 />
               </div>
 
@@ -879,12 +878,11 @@ export default function AdminCompanies({
                   />
                 </div>
                 <div className="form-field">
-                  <label>Store Email Address</label>
-                  <input
-                    type="email"
+                  <label>Store Email Address(es)</label>
+                  <StoreEmailsInput
                     value={newCompForm.initialStoreEmail}
-                    onChange={(e) => setNewCompForm({ ...newCompForm, initialStoreEmail: e.target.value })}
-                    placeholder="e.g. clinic.receiving@example.com.au"
+                    onChange={(val) => setNewCompForm({ ...newCompForm, initialStoreEmail: val })}
+                    placeholder="Add email & press Enter (e.g. clinic.receiving@example.com.au)"
                   />
                 </div>
               </div>

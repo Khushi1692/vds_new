@@ -14,6 +14,14 @@ import { fetchProductById, fetchRelatedProducts } from '../../data/products';
 import { CartContext } from '../../context/CartContext';
 import './ProductDetail.css';
 
+const ZD1_ALT_TEXT = [
+  'ZD-1 stretcher with raised backrest and IV pole',
+  'Flat stretcher with the side rail lowered',
+  'Padded deck separated from the wheeled base',
+  'Backrest support and red adjustment lever',
+  'Grey swivel castor on the lower frame'
+];
+
 export default function ProductDetail() {
   const { id } = useParams();
   const navigate = useNavigate();
@@ -42,13 +50,24 @@ export default function ProductDetail() {
 
   useEffect(() => {
     if (product) {
-      document.title = `${product.name} | VDS — Victoria Diagnostic Supplies`;
+      if (product.id === 'zd-1-patient-transfer-stretcher') {
+        document.title = 'ZD-1 Patient Transfer Stretcher | VDS Australia';
+      } else {
+        document.title = `${product.name} | VDS — Victoria Diagnostic Supplies`;
+      }
       const meta = document.querySelector('meta[name="description"]');
       if (meta) {
-        meta.setAttribute(
-          'content',
-          `${product.tagline || ''} Available through VDS (Victoria Diagnostic Supplies) Australia.`
-        );
+        if (product.id === 'zd-1-patient-transfer-stretcher') {
+          meta.setAttribute(
+            'content',
+            'Explore the ZD-1 patient transfer stretcher with an aluminium alloy frame, manual height adjustment and four swivel castors. Request a quote from VDS.'
+          );
+        } else {
+          meta.setAttribute(
+            'content',
+            `${product.tagline || ''} Available through VDS (Victoria Diagnostic Supplies) Australia.`
+          );
+        }
       }
     } else if (!loading) {
       document.title = "Product Not Found | VDS — Victoria Diagnostic Supplies";
@@ -120,7 +139,7 @@ export default function ProductDetail() {
                   >
                     <img 
                       src={img.replace(/\.(png|jpe?g)$/i, '.webp')} 
-                      alt={`${product.name} view ${idx + 1}`}
+                      alt={product.id === 'zd-1-patient-transfer-stretcher' ? (ZD1_ALT_TEXT[idx] || product.name) : `${product.name} view ${idx + 1}`}
                       style={{ width: '100%', height: '100%', objectFit: 'contain', borderRadius: '4px' }}
                     />
                   </button>
@@ -133,7 +152,7 @@ export default function ProductDetail() {
               {(product.images && product.images.length > 0 ? product.images[activeImage] : product.image) && (product.images && product.images.length > 0 ? product.images[activeImage] : product.image) !== '/images/placeholder.jpg' ? (
                 <img 
                   src={(product.images && product.images.length > 0 ? product.images[activeImage] : product.image).replace(/\.(png|jpe?g)$/i, '.webp') + '?v=4'} 
-                  alt={product.name} 
+                  alt={product.id === 'zd-1-patient-transfer-stretcher' ? (ZD1_ALT_TEXT[activeImage] || product.name) : product.name} 
                   className="pd__hero-img" 
                   decoding="async" 
                   style={{ width: '100%', maxHeight: '450px', objectFit: 'contain', display: 'block', borderRadius: '8px', transform: (product.id === 'us-gel-250ml' && product.images && activeImage === product.images.length - 1) ? 'rotate(90deg)' : 'none' }}
@@ -154,6 +173,22 @@ export default function ProductDetail() {
             <span className="pd__sku-badge">{product.sku}</span>
             <h1 className="pd__title">{product.name}</h1>
             <p className="pd__tagline">{product.tagline}</p>
+            {product.id === 'zd-1-patient-transfer-stretcher' && (
+              <div style={{
+                display: 'inline-block',
+                marginTop: '6px',
+                marginBottom: '12px',
+                padding: '6px 12px',
+                borderRadius: '6px',
+                background: 'rgba(143, 179, 223, 0.1)',
+                border: '1px solid rgba(143, 179, 223, 0.25)',
+                color: '#e2e8f0',
+                fontSize: '13.5px',
+                fontWeight: 600
+              }}>
+                Always read the label and follow the directions for use.
+              </div>
+            )}
 
             <div className="pd__price-row" style={{ display: 'flex', flexDirection: 'column' }}>
               <span className="pd__price">{product.priceLabel?.split(' / ')[0]?.replace(/\s*Ex GST/i, '')}</span>
@@ -255,12 +290,12 @@ export default function ProductDetail() {
                   )}
                   <Button
                     as={Link}
-                    to={`/request-quote?product=${product.id}&qty=${quantity}`}
+                    to={`/request-quote?product=${encodeURIComponent(product.name)}&qty=${quantity}`}
                     variant={product.price > 0 ? 'secondary' : 'primary'}
                     size="lg"
                     iconRight={ArrowRight}
                   >
-                    Request B2B Quote
+                    {product.price > 0 ? 'Request B2B Quote' : 'Request a quote'}
                   </Button>
                 </div>
               </div>
@@ -302,6 +337,23 @@ export default function ProductDetail() {
                   </div>
                 ))}
               </div>
+              {product.id === 'zd-1-patient-transfer-stretcher' && (
+                <div style={{
+                  marginTop: '24px',
+                  padding: '16px 20px',
+                  borderRadius: '10px',
+                  background: 'rgba(28, 77, 128, 0.22)',
+                  borderLeft: '4px solid #8fb3df',
+                  color: '#e2e8f0',
+                  fontSize: '14.5px',
+                  lineHeight: 1.6
+                }}>
+                  <strong style={{ color: '#ffffff', display: 'block', marginBottom: '4px' }}>
+                    Planning for an MRI suite?
+                  </strong>
+                  Ask VDS for the manufacturer’s MR safety labelling and any conditions of use for this model.
+                </div>
+              )}
             </div>
           </section>
         )}
@@ -321,6 +373,23 @@ export default function ProductDetail() {
                   <ProductCard key={p.id} product={p} compact />
                 ))}
               </div>
+              {product.id === 'zd-1-patient-transfer-stretcher' && (
+                <div style={{
+                  marginTop: '24px',
+                  padding: '16px 20px',
+                  borderRadius: '10px',
+                  background: 'rgba(28, 77, 128, 0.22)',
+                  borderLeft: '4px solid #8fb3df',
+                  color: '#e2e8f0',
+                  fontSize: '14.5px',
+                  lineHeight: 1.6
+                }}>
+                  <strong style={{ color: '#ffffff', display: 'block', marginBottom: '4px' }}>
+                    Planning for an MRI suite?
+                  </strong>
+                  Ask VDS for the manufacturer’s MR safety labelling and any conditions of use for this model.
+                </div>
+              )}
             </div>
           </section>
         )}

@@ -148,5 +148,13 @@
     <priority>0.5</priority>
   </url>
 
+  <!-- ZD-1 Patient Transfer Stretcher -->
+  <url>
+    <loc>https://vdsupplies.com.au/product/zd-1-patient-transfer-stretcher</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
 </urlset>
 

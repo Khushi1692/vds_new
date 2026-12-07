@@ -56,11 +56,13 @@ export default function Catalog() {
 
   const categoryCounts = useMemo(() => {
     const predefinedCategories = [
-      "Medical Imaging Consumables",
-      "Infection Prevention",
-      "Furniture and Patient Transfer",
-      "Medical Equipment",
-      "Everyday Paper Supplies"
+      "Ultrasound",
+      "Xray",
+      "MRI",
+      "CT",
+      "Furniture",
+      "Consumables",
+      "Paper"
     ];
 
     const counts = {};

@@ -5,6 +5,7 @@ import {
 } from 'lucide-react';
 import AdminOrderSummaryCard from './AdminOrderSummaryCard';
 import { getApiUrl } from '../../../config/api';
+import StoreEmailsInput from '../../../components/StoreEmailsInput/StoreEmailsInput';
 
 export default function AdminInvoiceModal({ 
   order, 
@@ -220,11 +221,10 @@ export default function AdminInvoiceModal({
                     onChange={(e) => setStorePhone(e.target.value)}
                     placeholder="Store Contact Phone"
                   />
-                  <input
-                    type="email"
+                  <StoreEmailsInput
                     value={storeEmail}
-                    onChange={(e) => setStoreEmail(e.target.value)}
-                    placeholder="Store Email Address"
+                    onChange={setStoreEmail}
+                    placeholder="Add store email & press Enter"
                   />
                   <button 
                     type="button" 

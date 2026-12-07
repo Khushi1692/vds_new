@@ -1,0 +1,114 @@
+.store-emails-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.store-emails-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.store-email-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 9999px;
+  background: rgba(56, 189, 248, 0.14);
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  color: #e0f2fe;
+  font-size: 12.5px;
+  font-weight: 500;
+  line-height: 1.3;
+  word-break: break-all;
+}
+
+.store-email-chip-remove {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(255, 255, 255, 0.12);
+  color: #f8fafc;
+  cursor: pointer;
+  padding: 0;
+  transition: background 0.15s ease;
+}
+
+.store-email-chip-remove:hover {
+  background: rgba(239, 68, 68, 0.75);
+  color: #ffffff;
+}
+
+.store-emails-input-row {
+  display: flex;
+  gap: 8px;
+  align-items: stretch;
+}
+
+.store-emails-input-row input {
+  flex: 1;
+  min-width: 0;
+}
+
+.store-emails-add-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0 12px;
+  border-radius: 8px;
+  border: 1px solid rgba(143, 179, 223, 0.35);
+  background: rgba(28, 77, 128, 0.4);
+  color: #e2e8f0;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.15s ease;
+}
+
+.store-emails-add-btn:hover {
+  background: rgba(28, 77, 128, 0.7);
+  border-color: rgba(143, 179, 223, 0.65);
+  color: #ffffff;
+}
+
+.store-emails-hint {
+  font-size: 11.5px;
+  color: #94a3b8;
+  line-height: 1.4;
+}
+
+.store-emails-error {
+  font-size: 12px;
+  color: #f87171;
+  line-height: 1.4;
+}
+
+/* Light-surface fallback inside admin light modals if applicable */
+.admin-form-modal .store-email-chip {
+  background: rgba(14, 116, 144, 0.14);
+  border-color: rgba(14, 116, 144, 0.35);
+  color: #0f172a;
+}
+
+.admin-form-modal .store-email-chip-remove {
+  background: rgba(15, 23, 42, 0.12);
+  color: #0f172a;
+}
+
+.admin-form-modal .store-email-chip-remove:hover {
+  background: #dc2626;
+  color: #ffffff;
+}
+
+.admin-form-modal .store-emails-add-btn {
+  background: #1c4d80;
+  border-color: #1c4d80;
+  color: #ffffff;
+}

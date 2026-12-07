@@ -32,7 +32,7 @@ export default function RequestQuote() {
     if (productId) {
       setForm(prev => ({
         ...prev,
-        message: `Inquiry regarding product ID: ${productId}${qtyParam ? `, Quantity: ${qtyParam}` : ''}`
+        message: `Product: ${productId}${qtyParam ? `\nQuantity: ${qtyParam}` : ''}`
       }));
     }
     if (needParam) {

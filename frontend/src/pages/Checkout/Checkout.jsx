@@ -19,6 +19,7 @@ import { CartContext } from '../../context/CartContext';
 import { AuthContext } from '../../context/AuthContext';
 import Button from '../../components/Button/Button';
 import AddressAutocomplete from '../../components/AddressAutocomplete/AddressAutocomplete';
+import StoreEmailsInput from '../../components/StoreEmailsInput/StoreEmailsInput';
 import './Checkout.css';
 
 export default function Checkout() {
@@ -346,13 +347,12 @@ export default function Checkout() {
                   </div>
 
                   <div className="checkout-input-group" style={{ margin: 0 }}>
-                    <label htmlFor="custom-store-email">Store Email Address</label>
-                    <input
-                      type="email"
+                    <label htmlFor="custom-store-email">Store Email Address(es)</label>
+                    <StoreEmailsInput
                       id="custom-store-email"
                       value={customStore.email || ''}
-                      onChange={(e) => setCustomStore(prev => ({ ...prev, email: e.target.value }))}
-                      placeholder="e.g. clinic.receiving@example.com.au"
+                      onChange={(val) => setCustomStore(prev => ({ ...prev, email: val }))}
+                      placeholder="Add email & press Enter (e.g. clinic.receiving@example.com.au)"
                     />
                   </div>
 

@@ -21,6 +21,7 @@ import {
 import { AuthContext } from '../../context/AuthContext';
 import Button from '../../components/Button/Button';
 import AddressAutocomplete from '../../components/AddressAutocomplete/AddressAutocomplete';
+import StoreEmailsInput, { parseEmailsList } from '../../components/StoreEmailsInput/StoreEmailsInput';
 import './Profile.css';
 
 export default function Profile() {
@@ -387,9 +388,13 @@ export default function Profile() {
                   )}
 
                   {store.email && (
-                    <div className="profile-store-tile__detail profile-store-tile__email">
-                      <Mail size={16} />
-                      <a href={`mailto:${store.email}`}>{store.email}</a>
+                    <div className="profile-store-tile__detail profile-store-tile__email" style={{ alignItems: 'flex-start' }}>
+                      <Mail size={16} style={{ marginTop: '3px', flexShrink: 0 }} />
+                      <div style={{ display: 'flex', flexWrap: 'wrap', gap: '4px 10px' }}>
+                        {parseEmailsList(store.email).map((em) => (
+                          <a key={em} href={`mailto:${em}`}>{em}</a>
+                        ))}
+                      </div>
                     </div>
                   )}
 
@@ -466,13 +471,12 @@ export default function Profile() {
               </div>
 
               <div className="auth-input-group">
-                <label htmlFor="modal-store-email">Store Email Address</label>
-                <input
-                  type="email"
+                <label htmlFor="modal-store-email">Store Email Address(es)</label>
+                <StoreEmailsInput
                   id="modal-store-email"
                   value={storeForm.email}
-                  onChange={(e) => setStoreForm(prev => ({ ...prev, email: e.target.value }))}
-                  placeholder="e.g. clinic.receiving@example.com.au"
+                  onChange={(val) => setStoreForm(prev => ({ ...prev, email: val }))}
+                  placeholder="Add email & press Enter (e.g. clinic.receiving@example.com.au)"
                 />
               </div>
 

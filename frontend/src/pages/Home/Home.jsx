@@ -14,6 +14,7 @@ const ART = {
   uvc: '<rect x="30" y="20" width="60" height="84" rx="4"/><rect x="40" y="30" width="40" height="52" rx="2"/><path d="M60 36v28M55 64h10l-2 9h-6z"/><path class="acc" d="M46 34v44M74 34v44" stroke-dasharray="3 4"/><circle class="accf" cx="60" cy="94" r="3"/>',
   warmer: '<rect x="24" y="48" width="72" height="40" rx="4"/><rect x="34" y="60" width="40" height="14" rx="2"/><path d="M74 67h10M30 67h4"/><rect x="80" y="54" width="10" height="6" rx="1"/><path class="warm" d="M40 40q4-7 8 0t8 0t8 0t8 0"/><path class="dim" d="M24 96h72M24 93v6M96 93v6"/>',
   mri: '<circle cx="48" cy="86" r="18"/><circle cx="48" cy="86" r="3"/><circle cx="88" cy="98" r="6"/><path d="M38 34l10 38h38v20"/><path d="M48 72l-4-26"/><path d="M60 72V56h24"/><rect class="acc" x="78" y="22" width="22" height="16" rx="2"/><text x="81.5" y="34.5">MR</text>',
+  couch: '<rect x="18" y="62" width="84" height="12" rx="3"/><path d="M22 62l12-22h22v22"/><path d="M28 74v22M92 74v22M24 86h72"/><circle class="accf" cx="28" cy="98" r="3"/><circle class="accf" cx="92" cy="98" r="3"/>',
   gown: '<path d="M42 28l12-6q6 7 12 0l12 6 14 18-10 6-4-6 2 58H40l2-58-4 6-10-6z"/><path d="M54 22v16q6 4 12 0V22"/><path class="acc" d="M46 62h28"/>',
   paper: '<rect x="30" y="24" width="60" height="30" rx="4"/><circle cx="60" cy="39" r="7"/><path d="M38 54v46h44V54"/><path class="acc" d="M42 82l6-10 5 16 6-22 5 18 5-8 5 6"/>'
 };
@@ -254,11 +255,13 @@ export default function Home() {
 
             <div className="home__categories-grid">
               {[
-                { name: 'Medical Imaging Consumables', defaultLines: '4 lines', desc: 'Coupling Gel, Print Media, and Radiation Protection.', iconKey: 'gel' },
-                { name: 'Infection Prevention', defaultLines: '2 lines', desc: 'Disposable Gowns, Bedsheets, and Related Apparel.', iconKey: 'gown' },
-                { name: 'Furniture and Patient Transfer', defaultLines: '2 lines', desc: 'Examination Couches and MRI Safe Wheelchairs.', iconKey: 'mri' },
-                { name: 'Medical Equipment', defaultLines: '3 lines', desc: 'Gel Warmers, Warming Cabinets, and UV-C Probe Disinfectors.', iconKey: 'warmer' },
-                { name: 'Everyday Paper Supplies', defaultLines: '3 lines', desc: 'Medical Rolls and Tissue Papers.', iconKey: 'paper' }
+                { name: 'Ultrasound', defaultLines: '7 lines', desc: 'Gels, Gel Warmer, Sony Thermal Paper, Positioning Pad, Probe Disinfector & Medical Roll.', iconKey: 'gel' },
+                { name: 'Xray', defaultLines: '1 line', desc: 'X-Ray Lead Protective Gown & Radiation Shielding.', iconKey: 'apron' },
+                { name: 'MRI', defaultLines: '2 lines', desc: 'MR Safe Wheelchair & Patient Transfer Stretcher.', iconKey: 'mri' },
+                { name: 'CT', defaultLines: '1 line', desc: 'Hospital Blanket & Fluid Warming Cabinet.', iconKey: 'warmer' },
+                { name: 'Furniture', defaultLines: '1 line', desc: 'Motorised Hi-Lo Examination Couch.', iconKey: 'couch' },
+                { name: 'Consumables', defaultLines: '2 lines', desc: 'Disposable Patient Gowns & Examination Bedsheets.', iconKey: 'gown' },
+                { name: 'Paper', defaultLines: '2 lines', desc: 'Tissue Paper & Clinical Facial Tissues.', iconKey: 'paper' }
               ].map((cat, idx) => {
                 const linesCount = getCategoryLines(cat.name, cat.defaultLines);
                 return (

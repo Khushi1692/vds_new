@@ -14,6 +14,7 @@ import {
 } from 'lucide-react';
 import { AuthContext } from '../../context/AuthContext';
 import Button from '../../components/Button/Button';
+import StoreEmailsInput from '../../components/StoreEmailsInput/StoreEmailsInput';
 import './Auth.css';
 
 export default function Signup() {
@@ -424,13 +425,12 @@ export default function Signup() {
                   </div>
 
                   <div className="auth-input-group">
-                    <label htmlFor={`store-email-${index}`}>Store Email Address</label>
-                    <input
-                      type="email"
+                    <label htmlFor={`store-email-${index}`}>Store Email Address(es)</label>
+                    <StoreEmailsInput
                       id={`store-email-${index}`}
                       value={store.email || ''}
-                      onChange={(e) => handleStoreChange(index, 'email', e.target.value)}
-                      placeholder="e.g. clinic.receiving@example.com.au"
+                      onChange={(val) => handleStoreChange(index, 'email', val)}
+                      placeholder="Add email & press Enter (e.g. clinic.receiving@example.com.au)"
                     />
                   </div>
 

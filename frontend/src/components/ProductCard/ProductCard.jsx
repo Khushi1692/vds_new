@@ -184,7 +184,7 @@ export default function ProductCard({
               </button>
             ) : (
               <Link
-                to={`/request-quote?product=${product.id}&qty=1`}
+                to={`/request-quote?product=${encodeURIComponent(product.name)}&qty=1`}
                 className="product-card__action product-card__add-btn"
                 style={{
                   background: 'var(--color-primary-container, #2d5a88)',

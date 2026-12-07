@@ -82,6 +82,28 @@ function getAdminEmailRecipients() {
 // Official sender email for all outgoing correspondence
 const SENDER_EMAIL = process.env.SMTP_FROM || 'info@vdsupplies.com.au';
 
+// Parse store email string/array into deduplicated lowercase addresses
+function parseStoreEmails(emailInput) {
+  if (!emailInput) return [];
+  const rawList = Array.isArray(emailInput)
+    ? emailInput
+    : String(emailInput).split(/[\s,;]+/);
+  const cleaned = rawList
+    .map(e => String(e || '').trim().toLowerCase())
+    .filter(e => e && e.includes('@') && e !== 'no-email-provided@stripe.com');
+  return Array.from(new Set(cleaned));
+}
+
+function formatStoreEmailString(emailInput) {
+  return parseStoreEmails(emailInput).join(', ');
+}
+
+// Build combined recipient list containing account primary email and all store emails
+function buildCustomerRecipients(primaryEmail, store) {
+  const recipients = parseStoreEmails([primaryEmail, ...(parseStoreEmails(store?.email))]);
+  return recipients;
+}
+
 // Generate Order ID in Melbourne timezone: ORD-YYYYMMDD-HHMMSS-XXXX
 function generateOrderId() {
   const now = new Date();
@@ -510,7 +532,7 @@ function formatStores(stores) {
       name: (s.name || '').trim(),
       address: (s.address || '').trim(),
       contactNumber: (s.contactNumber || s.phone || '').trim(),
-      email: (s.email || '').toLowerCase().trim(),
+      email: formatStoreEmailString(s.email),
     }));
 }
 
@@ -1637,17 +1659,18 @@ async function sendPaymentReceiptNotification(order, { paymentMethod = 'card', t
       paidAt: new Date()
     });
 
-    // 1. Send receipt to the customer who made the payment
-    if (targetEmail && targetEmail.includes('@') && targetEmail !== 'no-email-provided@stripe.com') {
+    // 1. Send receipt to the customer and all store emails
+    const receiptRecipients = buildCustomerRecipients(targetEmail, leanOrder.store);
+    if (receiptRecipients.length > 0) {
       const customerMailOptions = {
         from: `"Victoria Diagnostic Supplies - Accounts" <${SENDER_EMAIL}>`,
         replyTo: SENDER_EMAIL,
-        to: targetEmail,
+        to: receiptRecipients,
         subject: `Order Placed & Payment Confirmed - Tax Invoice #${invoiceNum} [PAID] - Victoria Diagnostic Supplies`,
         html: emailHtml
       };
       await transporter.sendMail(customerMailOptions);
-      console.log(`✅ [Payment Receipt] Dispatched customer receipt for #${invoiceNum} to ${targetEmail}`);
+      console.log(`✅ [Payment Receipt] Dispatched customer receipt for #${invoiceNum} to ${receiptRecipients.join(', ')}`);
     } else {
       console.warn(`[Payment Receipt] No customer email available for order ${leanOrder.orderId}, skipping customer receipt.`);
     }
@@ -1725,7 +1748,7 @@ app.post('/api/checkout/invoice-request', authMiddleware, async (req, res) => {
         name: store.name.trim(),
         address: store.address.trim(),
         contactNumber: (store.contactNumber || '').trim(),
-        email: (store.email || '').toLowerCase().trim()
+        email: formatStoreEmailString(store.email)
       },
       poNumber: (poNumber || '').trim(),
       specialInstructions: (specialInstructions || '').trim(),
@@ -1752,10 +1775,11 @@ app.post('/api/checkout/invoice-request', authMiddleware, async (req, res) => {
     // Send emails in background
     (async () => {
       try {
+        const customerRecipients = buildCustomerRecipients(user.email, newOrder.store);
         const customerMailOptions = {
           from: `"Victoria Diagnostic Supplies" <${SENDER_EMAIL}>`,
           replyTo: SENDER_EMAIL,
-          to: user.email,
+          to: customerRecipients,
           subject: `Final Tax Invoice Request - #${newOrder.orderId}`,
           html: generateInvoiceRequestEmailHTML({
             orderId: newOrder.orderId,
@@ -1798,9 +1822,11 @@ app.post('/api/checkout/invoice-request', authMiddleware, async (req, res) => {
           })
         };
 
-        await transporter.sendMail(customerMailOptions);
+        if (customerRecipients.length > 0) {
+          await transporter.sendMail(customerMailOptions);
+        }
         await transporter.sendMail(adminMailOptions);
-        console.log('Invoice request emails sent successfully.');
+        console.log(`Invoice request emails sent successfully to ${customerRecipients.join(', ')}`);
       } catch (mailErr) {
         console.error('Error sending invoice request emails:', mailErr.message);
       }
@@ -2472,7 +2498,7 @@ app.put('/api/admin/orders/:orderId', adminMiddleware, async (req, res) => {
         name: (store.name || order.store?.name || '').trim(),
         address: (store.address || order.store?.address || '').trim(),
         contactNumber: (store.contactNumber || order.store?.contactNumber || '').trim(),
-        email: (store.email || order.store?.email || '').toLowerCase().trim()
+        email: formatStoreEmailString(store.email !== undefined ? store.email : order.store?.email)
       };
     }
 
@@ -2556,10 +2582,11 @@ app.post('/api/admin/orders/:orderId/submit-invoice', adminMiddleware, async (re
         invoiceNotes: invoiceNotes || adminNotes
       });
 
+      const invoiceRecipients = buildCustomerRecipients(order.customerEmail, order.store);
       const customerMailOptions = {
         from: `"Victoria Diagnostic Supplies - Invoicing" <${SENDER_EMAIL}>`,
         replyTo: SENDER_EMAIL,
-        to: order.customerEmail,
+        to: invoiceRecipients,
         subject: `Official Tax Invoice #${invoiceNumber} - Victoria Diagnostic Supplies`,
         html: emailHtml
       };
@@ -2572,9 +2599,11 @@ app.post('/api/admin/orders/:orderId/submit-invoice', adminMiddleware, async (re
         html: emailHtml
       };
 
-      await transporter.sendMail(customerMailOptions);
+      if (invoiceRecipients.length > 0) {
+        await transporter.sendMail(customerMailOptions);
+      }
       await transporter.sendMail(adminCopyOptions);
-      console.log(`Final Tax Invoice #${invoiceNumber} dispatched to ${order.customerEmail}`);
+      console.log(`Final Tax Invoice #${invoiceNumber} dispatched to ${invoiceRecipients.join(', ')}`);
     } catch (mailErr) {
       console.error('Failed to dispatch tax invoice email:', mailErr.message);
     }
@@ -2696,7 +2725,7 @@ app.post('/api/admin/companies/:userId/stores', adminMiddleware, async (req, res
       name: name.trim(),
       address: address.trim(),
       contactNumber: (contactNumber || '').trim(),
-      email: (email || '').toLowerCase().trim()
+      email: formatStoreEmailString(email)
     });
 
     await user.save();
@@ -2720,7 +2749,7 @@ app.put('/api/admin/companies/:userId/stores/:storeId', adminMiddleware, async (
     if (name) store.name = name.trim();
     if (address) store.address = address.trim();
     if (contactNumber !== undefined) store.contactNumber = contactNumber.trim();
-    if (email !== undefined) store.email = email.toLowerCase().trim();
+    if (email !== undefined) store.email = formatStoreEmailString(email);
 
     await user.save();
     res.json({ success: true, stores: user.stores });
