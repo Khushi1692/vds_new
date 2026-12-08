@@ -148,10 +148,18 @@
     <priority>0.5</priority>
   </url>
 
-  <!-- ZD-1 Patient Transfer Stretcher -->
+  <!-- MR Safe Stretcher (ZD-1) -->
   <url>
     <loc>https://vdsupplies.com.au/product/zd-1-patient-transfer-stretcher</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <!-- VDS Medical Trolley -->
+  <url>
+    <loc>https://vdsupplies.com.au/product/vds-medical-trolley</loc>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>

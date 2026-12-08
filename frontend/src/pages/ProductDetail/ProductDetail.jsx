@@ -6,7 +6,8 @@ import {
   ShieldCheck,
   Truck,
   ChevronRight,
-  ShoppingCart
+  ShoppingCart,
+  CheckCircle2
 } from 'lucide-react';
 import Button from '../../components/Button/Button';
 import ProductCard from '../../components/ProductCard/ProductCard';
@@ -14,13 +15,86 @@ import { fetchProductById, fetchRelatedProducts } from '../../data/products';
 import { CartContext } from '../../context/CartContext';
 import './ProductDetail.css';
 
-const ZD1_ALT_TEXT = [
-  'ZD-1 stretcher with raised backrest and IV pole',
-  'Flat stretcher with the side rail lowered',
-  'Padded deck separated from the wheeled base',
-  'Backrest support and red adjustment lever',
-  'Grey swivel castor on the lower frame'
-];
+const PRODUCT_ALT_TEXT = {
+  'zd-1-patient-transfer-stretcher': [
+    'ZD-1 stretcher with raised backrest and IV pole',
+    'Flat stretcher with the side rail lowered',
+    'Padded deck separated from the wheeled base',
+    'Backrest support and red adjustment lever',
+    'Grey swivel castor on the lower frame'
+  ],
+  'vds-medical-trolley': [
+    'VDS Medical Trolley three-quarter front view with dual open drawers and stainless steel frame',
+    'VDS Medical Trolley overall dimensions 800 mm L × 480 mm W × 920 mm H',
+    'VDS Medical Trolley side profile showing three-stage ball-bearing drawers and lockable castors'
+  ],
+};
+
+const PRODUCT_SEO = {
+  'zd-1-patient-transfer-stretcher': {
+    title: 'MR Safe Stretcher (ZD-1) | VDS Australia',
+    description: 'Explore the MR Safe Stretcher (ZD-1) with an aluminium alloy frame, manual height adjustment, 180 kg capacity, and four swivel castors. Order online or request a quote from VDS.',
+  },
+  'vds-medical-trolley': {
+    title: 'VDS Medical Trolley | SUS304 Stainless Steel Clinical Trolley',
+    description: 'Discover the VDS Medical Trolley featuring SUS304 stainless steel, dual drawers, hygienic construction and smooth mobility for Australian healthcare facilities.',
+  },
+};
+
+const PRODUCT_HIGHLIGHTS = {
+  'zd-1-patient-transfer-stretcher': {
+    heading: 'Product Structure & Core Features',
+    items: [
+      {
+        title: 'Non-Magnetic Special Aviation Material',
+        text: 'Made of non-magnetic high-quality aviation aluminium alloy — does not interfere with MRI imaging, lightweight, rustproof, easy to clean and disinfect, with a stable and attractive structure.',
+        featured: true,
+      },
+      {
+        title: 'Cross Scissor Supports & Hand Crank Lift',
+        text: 'Manual hand-cranked lifting mechanism provides smooth height adjustment to match different diagnostic equipment and enable seamless height-difference docking with hospital beds, operating tables, and MRI/nuclear magnetic resonance scanners.',
+      },
+      {
+        title: 'Thick Orange Soft Pad & Side Guardrails',
+        text: 'Thick orange soft pad (with matching head pad and adjustable backrest) maximises patient comfort, while metal guardrails on both sides fold down for side access, prevent falls, and enhance transfer safety.',
+      },
+      {
+        title: 'Four Universal Castors & Integrated Frame',
+        text: 'Four universal swivel castors allow flexible, effortless manoeuvrability. Integrated frame requires no assembly and is operable by one person to reduce clinical workload.',
+      },
+      {
+        title: 'Maximum Load Capacity: 180 kg',
+        text: 'Heavy-duty aviation alloy frame engineered to safely support patients up to 180 kg across a compact 190 × 55 × 88 cm expanded footprint.',
+      },
+    ],
+  },
+  'vds-medical-trolley': {
+    heading: 'Key Features',
+    items: [
+      {
+        title: 'SUS304 Stainless Steel Construction',
+        text: 'Built from medical-grade SUS304 stainless steel with 0.8 mm sandblasted brushed panels and Ø25 × 0.8 mm tubing — engineered for everyday clinical workflows.',
+        featured: true,
+      },
+      {
+        title: 'Dual Drawers (Up to 98% Extension)',
+        text: 'Two spacious 388 × 120 × 360 mm drawers fitted with smooth 14-inch, three-stage ball-bearing slides.',
+      },
+      {
+        title: 'Hygienic Seamless Construction',
+        text: 'Integrated U-shaped drawer cores with no internal weld marks support rapid cleaning and infection control.',
+      },
+      {
+        title: 'Burr-Free Edges & Triple-Layer Reinforcement',
+        text: 'Rolled and pressed shelf edges provide safe, smooth contact paired with triple-layer shelf and frame reinforcement.',
+      },
+      {
+        title: 'Double-Layer Shelving & Easy Mobility',
+        text: 'Upper and lower shelves with three-sided protective railings on 75 mm quiet-rolling castors (two with brakes).',
+      },
+    ],
+  },
+};
 
 export default function ProductDetail() {
   const { id } = useParams();
@@ -50,24 +124,14 @@ export default function ProductDetail() {
 
   useEffect(() => {
     if (product) {
-      if (product.id === 'zd-1-patient-transfer-stretcher') {
-        document.title = 'ZD-1 Patient Transfer Stretcher | VDS Australia';
-      } else {
-        document.title = `${product.name} | VDS — Victoria Diagnostic Supplies`;
-      }
+      const customSeo = PRODUCT_SEO[product.id];
+      document.title = customSeo?.title || `${product.name} | VDS — Victoria Diagnostic Supplies`;
       const meta = document.querySelector('meta[name="description"]');
       if (meta) {
-        if (product.id === 'zd-1-patient-transfer-stretcher') {
-          meta.setAttribute(
-            'content',
-            'Explore the ZD-1 patient transfer stretcher with an aluminium alloy frame, manual height adjustment and four swivel castors. Request a quote from VDS.'
-          );
-        } else {
-          meta.setAttribute(
-            'content',
-            `${product.tagline || ''} Available through VDS (Victoria Diagnostic Supplies) Australia.`
-          );
-        }
+        meta.setAttribute(
+          'content',
+          customSeo?.description || `${product.tagline || ''} Available through VDS (Victoria Diagnostic Supplies) Australia.`
+        );
       }
     } else if (!loading) {
       document.title = "Product Not Found | VDS — Victoria Diagnostic Supplies";
@@ -139,7 +203,7 @@ export default function ProductDetail() {
                   >
                     <img 
                       src={img.replace(/\.(png|jpe?g)$/i, '.webp')} 
-                      alt={product.id === 'zd-1-patient-transfer-stretcher' ? (ZD1_ALT_TEXT[idx] || product.name) : `${product.name} view ${idx + 1}`}
+                      alt={PRODUCT_ALT_TEXT[product.id]?.[idx] || `${product.name} view ${idx + 1}`}
                       style={{ width: '100%', height: '100%', objectFit: 'contain', borderRadius: '4px' }}
                     />
                   </button>
@@ -152,7 +216,7 @@ export default function ProductDetail() {
               {(product.images && product.images.length > 0 ? product.images[activeImage] : product.image) && (product.images && product.images.length > 0 ? product.images[activeImage] : product.image) !== '/images/placeholder.jpg' ? (
                 <img 
                   src={(product.images && product.images.length > 0 ? product.images[activeImage] : product.image).replace(/\.(png|jpe?g)$/i, '.webp') + '?v=4'} 
-                  alt={product.id === 'zd-1-patient-transfer-stretcher' ? (ZD1_ALT_TEXT[activeImage] || product.name) : product.name} 
+                  alt={PRODUCT_ALT_TEXT[product.id]?.[activeImage] || product.name} 
                   className="pd__hero-img" 
                   decoding="async" 
                   style={{ width: '100%', maxHeight: '450px', objectFit: 'contain', display: 'block', borderRadius: '8px', transform: (product.id === 'us-gel-250ml' && product.images && activeImage === product.images.length - 1) ? 'rotate(90deg)' : 'none' }}
@@ -317,6 +381,46 @@ export default function ProductDetail() {
 
           </div>
         </section>
+
+        {/* Highlighted Core Features */}
+        {PRODUCT_HIGHLIGHTS[product.id] && (
+          <section className="pd__highlights-section">
+            <div className="container">
+              <h2 className="pd__section-title">{PRODUCT_HIGHLIGHTS[product.id].heading}</h2>
+              <div className="pd__highlights-grid">
+                {PRODUCT_HIGHLIGHTS[product.id].items.map((item) => (
+                  <div
+                    key={item.title}
+                    className={`pd__highlight-card${item.featured ? ' pd__highlight-card--featured' : ''}`}
+                  >
+                    <CheckCircle2 size={22} className="pd__highlight-icon" />
+                    <div>
+                      <h3 className="pd__highlight-title">{item.title}</h3>
+                      <p className="pd__highlight-text">{item.text}</p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+              {product.id === 'vds-medical-trolley' && (
+                <div style={{
+                  marginTop: '24px',
+                  padding: '16px 20px',
+                  borderRadius: '10px',
+                  background: 'rgba(28, 77, 128, 0.22)',
+                  borderLeft: '4px solid #8fb3df',
+                  color: '#e2e8f0',
+                  fontSize: '14.5px',
+                  lineHeight: 1.6
+                }}>
+                  <strong style={{ color: '#ffffff', display: 'block', marginBottom: '4px' }}>
+                    Ideal for
+                  </strong>
+                  Diagnostic imaging centres, hospitals, general practices, treatment and procedure rooms, allied health clinics and specialist medical facilities. More than a trolley — a smarter clinical workspace.
+                </div>
+              )}
+            </div>
+          </section>
+        )}
 
         {/* Technical Specs */}
         {product.specs && product.specs.length > 0 && (

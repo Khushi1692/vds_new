@@ -257,9 +257,9 @@ export default function Home() {
               {[
                 { name: 'Ultrasound', defaultLines: '7 lines', desc: 'Gels, Gel Warmer, Sony Thermal Paper, Positioning Pad, Probe Disinfector & Medical Roll.', iconKey: 'gel' },
                 { name: 'Xray', defaultLines: '1 line', desc: 'X-Ray Lead Protective Gown & Radiation Shielding.', iconKey: 'apron' },
-                { name: 'MRI', defaultLines: '2 lines', desc: 'MR Safe Wheelchair & Patient Transfer Stretcher.', iconKey: 'mri' },
+                { name: 'MRI', defaultLines: '2 lines', desc: 'MR Safe Wheelchair & MR Safe Stretcher.', iconKey: 'mri' },
                 { name: 'CT', defaultLines: '1 line', desc: 'Hospital Blanket & Fluid Warming Cabinet.', iconKey: 'warmer' },
-                { name: 'Furniture', defaultLines: '1 line', desc: 'Motorised Hi-Lo Examination Couch.', iconKey: 'couch' },
+                { name: 'Furniture', defaultLines: '2 lines', desc: 'Motorised Hi-Lo Examination Couch & Medical Trolley.', iconKey: 'couch' },
                 { name: 'Consumables', defaultLines: '2 lines', desc: 'Disposable Patient Gowns & Examination Bedsheets.', iconKey: 'gown' },
                 { name: 'Paper', defaultLines: '2 lines', desc: 'Tissue Paper & Clinical Facial Tissues.', iconKey: 'paper' }
               ].map((cat, idx) => {
