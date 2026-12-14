@@ -11,8 +11,7 @@ import Success from './pages/Success/Success';
 import Cart from './pages/Cart/Cart';
 import Checkout from './pages/Checkout/Checkout';
 import QuoteList from './pages/QuoteList/QuoteList';
-import Industries from './pages/Industries/Industries';
-import IndustryDetail from './pages/Industries/IndustryDetail';
+import ProbeRepair from './pages/ProbeRepair/ProbeRepair';
 import Procurement from './pages/Procurement/Procurement';
 import OrderingDelivery from './pages/OrderingDelivery/OrderingDelivery';
 import Login from './pages/Auth/Login';
@@ -68,8 +67,9 @@ export default function App() {
             <Route path="/profile" element={<Profile />} />
             <Route path="/orders" element={<OrderHistory />} />
             <Route path="/support" element={<OrderingDelivery />} />
-            <Route path="/industries" element={<Industries />} />
-            <Route path="/industries/:id" element={<IndustryDetail />} />
+            <Route path="/probe-repair" element={<ProbeRepair />} />
+            <Route path="/industries" element={<Navigate to="/" replace />} />
+            <Route path="/industries/*" element={<Navigate to="/" replace />} />
             <Route path="/procurement" element={<Procurement />} />
             {/* <Route path="/categories" element={<Categories />} /> */}
             <Route path="/beyond-the-shelf" element={<Navigate to="/about" replace />} />

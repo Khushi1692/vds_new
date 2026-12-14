@@ -3,7 +3,6 @@ import { Link, useNavigate } from 'react-router-dom';
 import { ArrowRight, ChevronRight } from 'lucide-react';
 import Button from '../../components/Button/Button';
 import ProductCard from '../../components/ProductCard/ProductCard';
-import InteractiveRoom from '../../components/InteractiveRoom/InteractiveRoom';
 import { fetchFeaturedProducts, fetchProducts } from '../../data/products';
 import './Home.css';
 
@@ -237,9 +236,6 @@ export default function Home() {
           </div>
         </header>
 
-        {/* ── Interactive Clinical Suite 360° Showroom ── */}
-        <InteractiveRoom dbProducts={allProducts} />
-
         {/* ── Products (Categories) Section ── */}
         <section className="home__section featured-section">
           <div className="container">
@@ -297,6 +293,125 @@ export default function Home() {
           </div>
         </section>
 
+        {/* ── Ultrasound Probe Repair Showcase Section ── */}
+        <section className="home__section probe-repair-section">
+          <div className="container">
+            <div className="home__section-header">
+              <div>
+                <span className="section-badge">Repair Service</span>
+                <h2 className="home__section-title" style={{ marginBottom: 0 }}>Ultrasound probe repair</h2>
+              </div>
+              <Button as={Link} to="/probe-repair" variant="outline" size="sm" iconRight={ArrowRight}>
+                How it works
+              </Button>
+            </div>
+
+            <div className="probe-repair-card">
+              <div className="probe-repair-card__content">
+                <p className="probe-repair-card__lead">
+                  Typical turnaround of <strong>2–3 weeks</strong>, with a warranty on every repair.
+                  We collect directly from your clinic and deliver back to you — even after 5 pm.
+                </p>
+
+                <div className="probe-repair-card__stats">
+                  <div className="probe-repair-stat">
+                    <strong>2–3 weeks</strong>
+                    <span>Estimated turnaround</span>
+                  </div>
+                  <div className="probe-repair-stat">
+                    <strong>Warranty</strong>
+                    <span>Included with every repair</span>
+                  </div>
+                  <div className="probe-repair-stat">
+                    <strong>After 5 pm</strong>
+                    <span>Clinic pickup &amp; delivery</span>
+                  </div>
+                </div>
+
+                <div className="probe-repair-card__steps">
+                  <div className="probe-repair-step-pill">
+                    <span>01</span>
+                    <strong>Collect</strong>
+                  </div>
+                  <div className="probe-repair-step-pill">
+                    <span>02</span>
+                    <strong>Assess</strong>
+                  </div>
+                  <div className="probe-repair-step-pill">
+                    <span>03</span>
+                    <strong>Approve</strong>
+                  </div>
+                  <div className="probe-repair-step-pill">
+                    <span>04</span>
+                    <strong>Return</strong>
+                  </div>
+                </div>
+
+                <div className="probe-repair-card__actions">
+                  <Button as={Link} to="/probe-repair" variant="primary" iconRight={ArrowRight}>
+                    Explore probe repair
+                  </Button>
+                  <Button
+                    as={Link}
+                    to="/request-quote?product=Ultrasound%20Probe%20Repair"
+                    variant="secondary"
+                  >
+                    Request a pickup
+                  </Button>
+                </div>
+              </div>
+
+              <Link to="/probe-repair" className="probe-repair-card__visual" aria-label="View Ultrasound Probe Repair service">
+                <div className="probe-repair-visual-hud">
+                  <span>VDS REPAIR LAB</span>
+                  <span>PICKUP &amp; RETURN</span>
+                </div>
+                <svg viewBox="0 0 420 360" role="img" aria-label="Curved ultrasound probe repair illustration">
+                  <defs>
+                    <linearGradient id="home-prp-shell">
+                      <stop stopColor="#7193af" />
+                      <stop offset=".1" stopColor="#c6dae9" />
+                      <stop offset=".32" stopColor="#ffffff" />
+                      <stop offset=".65" stopColor="#e1edf8" />
+                      <stop offset=".91" stopColor="#91aecb" />
+                      <stop offset="1" stopColor="#516f95" />
+                    </linearGradient>
+                    <linearGradient id="home-prp-rubber">
+                      <stop stopColor="#102640" />
+                      <stop offset=".3" stopColor="#54708b" />
+                      <stop offset=".75" stopColor="#263f5b" />
+                      <stop offset="1" stopColor="#09172f" />
+                    </linearGradient>
+                  </defs>
+                  <g fill="none" stroke="#8fb3df" strokeOpacity=".22">
+                    <circle cx="210" cy="180" r="154" />
+                    <circle cx="210" cy="180" r="120" />
+                    <circle cx="210" cy="180" r="168" strokeDasharray="1 8" strokeWidth="4" />
+                  </g>
+                  <g transform="translate(208 188) rotate(34) scale(0.7)">
+                    <path d="M0 -129 C-6 -246 118 -255 157 -348" fill="none" stroke="#829dbb" strokeWidth="17" />
+                    <path d="M-3 -129 C-9 -246 115 -255 154 -348" fill="none" stroke="#d5e6f5" strokeWidth="8" />
+                    <path d="M-12 -196 Q-18 -194 -19 -176 L-28 -103 H28 L19 -176 Q18 -194 12 -196Z" fill="url(#home-prp-shell)" />
+                    <path d="M-22 -149H22M-23 -141H23M-24 -133H24M-25 -125H25" stroke="#708fad" strokeWidth="3" />
+                    <path d="M-27 -115 Q-52 -107 -52 -70 L-49 48 Q-48 79 -92 121 Q-106 135 -96 155 Q0 120 96 155 Q106 135 92 121 Q48 79 49 48 L52 -70 Q52 -107 27 -115Z" fill="url(#home-prp-shell)" />
+                    <path d="M-96 153 Q0 116 96 153 L88 176 Q0 143 -88 176Z" fill="url(#home-prp-rubber)" />
+                    <path d="M-88 175 Q0 142 88 175 Q0 204 -88 175" fill="#7894ac" />
+                    <path d="M-98 145 Q0 108 98 145" stroke="#8fb3df" strokeWidth="6" fill="none" />
+                    <rect x="-13" y="-74" width="26" height="71" rx="13" fill="#94aec5" />
+                    <rect x="-11" y="-72" width="22" height="67" rx="11" fill="#cdddea" />
+                    <circle cy="-57" r="5" fill="#1c4d80" />
+                    <text y="55" textAnchor="middle" fontFamily="Archivo, Arial, sans-serif" fontSize="17" fontWeight="bold" fontStyle="italic" fill="#3c6386">VDS</text>
+                  </g>
+                </svg>
+                <div className="probe-repair-visual-footer">
+                  <span>Curved · Linear · Phased Array · Endocavity</span>
+                  <span>Warranty included ↗</span>
+                </div>
+              </Link>
+            </div>
+          </div>
+        </section>
+
         <section id="customer-value" className="home__section switching-section">
           <div className="container">
             <div className="home__section-header">
@@ -345,20 +460,17 @@ export default function Home() {
                 <span className="section-badge">Who we supply</span>
                 <h2 className="home__section-title">Built for the people who keep clinics stocked</h2>
               </div>
-              <Button as={Link} to="/industries" variant="secondary" size="sm" iconRight={ArrowRight} style={{ color: 'var(--cyan)' }}>
-                All industries
-              </Button>
             </div>
 
             <div className="inds-row">
               {INDS.map((ind) => (
-                <Link to={`/industries/${ind.id}`} key={ind.code} className="ind-cell cat-card-hover">
+                <div key={ind.code} className="ind-cell">
                   <span className="code">{ind.code}</span>
                   <div className="ind-body">
                     <h3>{ind.name}</h3>
                     <p>{ind.short}</p>
                   </div>
-                </Link>
+                </div>
               ))}
             </div>
           </div>

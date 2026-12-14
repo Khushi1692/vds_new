@@ -1851,4 +1851,184 @@
   }
 }
 
+/* ── Ultrasound Probe Repair Showcase Section ── */
+.probe-repair-section {
+  background: var(--paper);
+}
+
+.probe-repair-card {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 0;
+  border-radius: 14px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  overflow: hidden;
+  box-shadow: var(--shadow-2);
+}
+
+.probe-repair-card__content {
+  padding: 2.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.probe-repair-card__lead {
+  color: var(--ink-soft);
+  font-size: 1.05rem;
+  line-height: 1.65;
+  max-width: 540px;
+  margin-bottom: 1.75rem;
+}
+
+.probe-repair-card__lead strong {
+  color: var(--ink);
+}
+
+.probe-repair-card__stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  background: var(--line);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  margin-bottom: 1.5rem;
+}
+
+.probe-repair-stat {
+  background: var(--paper);
+  padding: 1rem 1.1rem;
+}
+
+.probe-repair-stat strong {
+  display: block;
+  font-family: var(--font-family-headings);
+  color: var(--ink);
+  font-size: 1.15rem;
+  font-weight: 700;
+  margin-bottom: 0.2rem;
+}
+
+.probe-repair-stat span {
+  color: var(--ink-soft);
+  font-size: 0.82rem;
+  display: block;
+  line-height: 1.35;
+}
+
+.probe-repair-card__steps {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.75rem;
+  margin-bottom: 1.8rem;
+}
+
+.probe-repair-step-pill {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.6rem 0.75rem;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+}
+
+.probe-repair-step-pill span {
+  font-family: var(--font-family-mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--blue);
+}
+
+.probe-repair-step-pill strong {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.probe-repair-card__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9rem;
+}
+
+.probe-repair-card__visual {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 1.5rem;
+  background:
+    radial-gradient(circle at 50% 48%, rgba(28, 77, 128, 0.35), transparent 72%),
+    #030712;
+  border-left: 1px solid var(--line);
+  text-decoration: none;
+  transition: background var(--transition-base);
+}
+
+.probe-repair-card__visual:hover {
+  background:
+    radial-gradient(circle at 50% 48%, rgba(28, 77, 128, 0.5), transparent 72%),
+    #030712;
+}
+
+.probe-repair-visual-hud {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-family-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--blue);
+}
+
+.probe-repair-card__visual svg {
+  width: 100%;
+  max-width: 310px;
+  height: auto;
+  margin: 0.5rem auto;
+  display: block;
+}
+
+.probe-repair-visual-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--line);
+  font-family: var(--font-family-mono);
+  font-size: 0.75rem;
+  color: var(--ink-soft);
+}
+
+.probe-repair-visual-footer span:last-child {
+  color: var(--cyan);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+@media (max-width: 960px) {
+  .probe-repair-card {
+    grid-template-columns: 1fr;
+  }
+  .probe-repair-card__visual {
+    border-left: none;
+    border-top: 1px solid var(--line);
+  }
+}
+
+@media (max-width: 640px) {
+  .probe-repair-card__content {
+    padding: 1.5rem;
+  }
+  .probe-repair-card__stats {
+    grid-template-columns: 1fr;
+  }
+  .probe-repair-card__steps {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
 

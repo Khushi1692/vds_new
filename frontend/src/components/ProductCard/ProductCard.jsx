@@ -74,8 +74,8 @@ export default function ProductCard({
               <span className="product-card__price">{product.priceLabel?.split(' / ')[0]?.replace(/\s*Ex GST/i, '')}</span>
               {product.id === 'exam-bed-sheet-10' && (
                 <div style={{ fontSize: '12px', color: '#6b7280', marginTop: '4px', lineHeight: '1.4' }}>
-                  <div style={{ fontWeight: '600' }}>Box of 100 bedsheets</div>
-                  <div>10 packs × 10 bedsheets · 240 × 70 cm · Dark blue</div>
+                  <div style={{ fontWeight: '600' }}>Box of 200 bedsheets</div>
+                  <div>20 packs × 10 bedsheets · 240 × 70 cm · Dark blue</div>
                 </div>
               )}
               {product.id === 'exam-gown-regular' && (

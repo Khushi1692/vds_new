@@ -117,11 +117,11 @@ export default function Header() {
             Products
           </NavLink>
           <NavLink
-            to="/industries"
+            to="/probe-repair"
             className={({ isActive }) => `header__link ${isActive ? 'header__link--active' : ''}`}
             onClick={() => setMobileOpen(false)}
           >
-            Industries
+            Probe Repair
           </NavLink>
           <NavLink
             to="/why-vds"

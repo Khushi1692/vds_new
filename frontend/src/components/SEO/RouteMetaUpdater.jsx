@@ -26,9 +26,9 @@ const ROUTE_SEO_DATA = {
     title: 'Why Choose VDS | Trusted Healthcare Supply Partner Australia',
     description: 'Discover why Australian clinics and radiology centers trust VDS for reliable dispatch, transparent pricing, and direct manufacturer relationships.'
   },
-  '/industries': {
-    title: 'Clinical Industries Served | Radiology & Healthcare Diagnostic Supplies',
-    description: 'Tailored medical supplies and equipment for radiology, ultrasound clinics, cardiology, general practice, and hospital departments.'
+  '/probe-repair': {
+    title: 'Ultrasound Probe Repair | Victoria Diagnostic Supplies',
+    description: 'Ultrasound probe repairs with an estimated 2–3 week turnaround, warranty on every repair and after-hours clinic pickup and delivery.'
   },
   '/quality': {
     title: 'Quality & ARTG Compliance | Victoria Diagnostic Supplies',
