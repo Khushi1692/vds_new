@@ -93,7 +93,7 @@ export default function RequestQuote() {
   };
 
   const needs = [
-    { id: 'Request a quote', title: 'Request a quote', desc: 'Pricing for one or more products' },
+    { id: 'Request a quote', title: 'Request a quote', desc: 'Pricing for one or more products/service' },
     { id: 'Price check', title: 'Price check', desc: 'Compare against your current supplier' },
     { id: 'Product question', title: 'Product question', desc: 'Specs, compatibility, sourcing' },
     { id: 'Documents', title: 'Documents', desc: 'IFUs, datasheets, ARTG details' },

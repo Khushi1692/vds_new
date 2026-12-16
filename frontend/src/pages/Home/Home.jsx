@@ -252,7 +252,7 @@ export default function Home() {
             <div className="home__categories-grid">
               {[
                 { name: 'Ultrasound', defaultLines: '7 lines', desc: 'Gels, Gel Warmer, Sony Thermal Paper, Positioning Pad, Probe Disinfector & Medical Roll.', iconKey: 'gel' },
-                { name: 'Xray', defaultLines: '1 line', desc: 'X-Ray Lead Protective Gown & Radiation Shielding.', iconKey: 'apron' },
+                { name: 'Xray', defaultLines: '2 lines', desc: 'X-Ray Lead Protective Gown & Mobile X-Ray Lead Screen.', iconKey: 'apron' },
                 { name: 'MRI', defaultLines: '2 lines', desc: 'MR Safe Wheelchair & MR Safe Stretcher.', iconKey: 'mri' },
                 { name: 'CT', defaultLines: '1 line', desc: 'Hospital Blanket & Fluid Warming Cabinet.', iconKey: 'warmer' },
                 { name: 'Furniture', defaultLines: '2 lines', desc: 'Motorised Hi-Lo Examination Couch & Medical Trolley.', iconKey: 'couch' },

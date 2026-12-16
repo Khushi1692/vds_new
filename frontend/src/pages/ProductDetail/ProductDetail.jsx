@@ -28,6 +28,10 @@ const PRODUCT_ALT_TEXT = {
     'VDS Medical Trolley overall dimensions 800 mm L × 480 mm W × 920 mm H',
     'VDS Medical Trolley side profile showing three-stage ball-bearing drawers and lockable castors'
   ],
+  'mobile-xray-lead-screen': [
+    'VDS FG01 Mobile X-Ray Lead Screen with 304 stainless steel exterior, integrated lead glass viewing window and swivel castors',
+    'VDS FG01 Mobile X-Ray Lead Screen dimensions 600 × 1,920 mm, 300 × 300 mm lead-glass window and wheel brakes'
+  ],
 };
 
 const PRODUCT_SEO = {
@@ -38,6 +42,10 @@ const PRODUCT_SEO = {
   'vds-medical-trolley': {
     title: 'VDS Medical Trolley | SUS304 Stainless Steel Clinical Trolley',
     description: 'Discover the VDS Medical Trolley featuring SUS304 stainless steel, dual drawers, hygienic construction and smooth mobility for Australian healthcare facilities.',
+  },
+  'mobile-xray-lead-screen': {
+    title: 'Mobile X-Ray Lead Screen (FG01) | VDS — Victoria Diagnostic Supplies',
+    description: 'Explore the VDS FG01 Mobile X-Ray Lead Screen featuring 2.2 mm Pb lead equivalence, 304 stainless steel exterior, 300 × 300 mm lead glass window and swivel castors. Request a quote from VDS.',
   },
 };
 
@@ -91,6 +99,32 @@ const PRODUCT_HIGHLIGHTS = {
       {
         title: 'Double-Layer Shelving & Easy Mobility',
         text: 'Upper and lower shelves with three-sided protective railings on 75 mm quiet-rolling castors (two with brakes).',
+      },
+    ],
+  },
+  'mobile-xray-lead-screen': {
+    heading: 'Key Features',
+    items: [
+      {
+        title: '2.2 mm Pb Panel Lead Equivalence',
+        text: '99.99% pure internal lead sheet providing 2.2 mm Pb radiation shielding for healthcare professionals in diagnostic imaging environments.',
+        featured: true,
+      },
+      {
+        title: 'Integrated Lead Glass Viewing Window',
+        text: '300 × 300 mm viewing window with 10 mm lead glass thickness allows staff to maintain visual contact with patients while positioned behind the barrier.',
+      },
+      {
+        title: '304 Stainless Steel Exterior',
+        text: 'Smooth, easy-to-clean 304 stainless steel exterior engineered for durability in diagnostic imaging centres, hospital radiology departments and X-ray rooms.',
+      },
+      {
+        title: 'Quiet-Running Castors & Wheel Brakes',
+        text: 'Quiet-running swivel castors with two wheel brakes provide effortless manoeuvrability and stable positioning during clinical procedures.',
+      },
+      {
+        title: 'Customised to Your Requirements',
+        text: 'VDS offers custom panel dimensions, viewing window sizes and lead equivalence to suit your facility (configurations without a viewing window are subject to confirmation).',
       },
     ],
   },
@@ -416,6 +450,23 @@ export default function ProductDetail() {
                     Ideal for
                   </strong>
                   Diagnostic imaging centres, hospitals, general practices, treatment and procedure rooms, allied health clinics and specialist medical facilities. More than a trolley — a smarter clinical workspace.
+                </div>
+              )}
+              {product.id === 'mobile-xray-lead-screen' && (
+                <div style={{
+                  marginTop: '24px',
+                  padding: '16px 20px',
+                  borderRadius: '10px',
+                  background: 'rgba(28, 77, 128, 0.22)',
+                  borderLeft: '4px solid #8fb3df',
+                  color: '#e2e8f0',
+                  fontSize: '14.5px',
+                  lineHeight: 1.6
+                }}>
+                  <strong style={{ color: '#ffffff', display: 'block', marginBottom: '4px' }}>
+                    Quality &amp; compliance documentation
+                  </strong>
+                  Suitable for diagnostic imaging centres, hospital radiology departments, X-ray examination rooms and specialist healthcare facilities. Manufacturer-reported documentation includes ISO 9001, ISO 13485, CE marking and protective material testing. VDS can assist with relevant certification and technical documentation to support assessment against applicable Australian radiation protection requirements; Australian compliance and window lead equivalence must be verified for the selected configuration.
                 </div>
               )}
             </div>

@@ -157,7 +157,7 @@ export default function Footer() {
             </li>
             <li className="footer__contact-address">
               <MapPin size={14} />
-              <span>16 Welsh Cres, Clyde North VIC 3978</span>
+              <span>Victoria, Melbourne</span>
             </li>
           </ul>
         </div>

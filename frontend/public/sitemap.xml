@@ -164,5 +164,13 @@
     <priority>0.8</priority>
   </url>
 
+  <!-- Mobile X-Ray Lead Screen (FG01) -->
+  <url>
+    <loc>https://vdsupplies.com.au/product/mobile-xray-lead-screen</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
 </urlset>
 

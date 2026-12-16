@@ -12,10 +12,10 @@ const categories = [
     id: 'Xray',
     code: 'CAT-02',
     name: 'Xray',
-    description: 'X-ray lead protective gown and radiation shielding.',
-    longDescription: 'High-protection 0.5 mm Pb lead aprons and radiation protection apparel for diagnostic radiology rooms.',
+    description: 'X-ray lead protective gowns and mobile X-ray lead screens.',
+    longDescription: 'High-protection 0.5 mm Pb lead aprons and 2.2 mm Pb mobile X-ray lead screens for diagnostic radiology rooms.',
     icon: 'ShieldAlert',
-    productCount: 1,
+    productCount: 2,
   },
   {
     id: 'MRI',
