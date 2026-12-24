@@ -1,176 +1,166 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
-        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-        xsi:schemaLocation="http://www.sitemaps.org/schemas/sitemap/0.9
-        http://www.sitemaps.org/schemas/sitemap/0.9/sitemap.xsd">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 
-  <!-- Homepage -->
+  <!-- Core Pages -->
   <url>
     <loc>https://vdsupplies.com.au/</loc>
     <lastmod>2026-11-26</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>1.0</priority>
   </url>
-
-  <!-- Product Catalog -->
   <url>
     <loc>https://vdsupplies.com.au/products</loc>
-    <lastmod>2026-11-26</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.9</priority>
+    <lastmod>2026-12-24</lastmod>
   </url>
-
-  <!-- Request a Quote -->
-  <url>
-    <loc>https://vdsupplies.com.au/request-quote</loc>
-    <lastmod>2026-11-26</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-  </url>
-
-  <!-- About Victoria Diagnostic Supplies -->
-  <url>
-    <loc>https://vdsupplies.com.au/about</loc>
-    <lastmod>2026-11-26</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-
-  <!-- Why VDS -->
-  <url>
-    <loc>https://vdsupplies.com.au/why-vds</loc>
-    <lastmod>2026-11-26</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-
-  <!-- Ultrasound Probe Repair -->
   <url>
     <loc>https://vdsupplies.com.au/probe-repair</loc>
     <lastmod>2026-12-14</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
   </url>
-
-  <!-- Quality & ARTG Compliance -->
+  <url>
+    <loc>https://vdsupplies.com.au/request-quote</loc>
+    <lastmod>2026-11-26</lastmod>
+  </url>
+  <url>
+    <loc>https://vdsupplies.com.au/about</loc>
+    <lastmod>2026-11-26</lastmod>
+  </url>
+  <url>
+    <loc>https://vdsupplies.com.au/why-vds</loc>
+    <lastmod>2026-11-26</lastmod>
+  </url>
   <url>
     <loc>https://vdsupplies.com.au/quality</loc>
     <lastmod>2026-11-26</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
   </url>
-
-  <!-- Smart Procurement -->
   <url>
     <loc>https://vdsupplies.com.au/procurement</loc>
     <lastmod>2026-11-26</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
   </url>
-
-  <!-- Ordering, Delivery & Support -->
   <url>
     <loc>https://vdsupplies.com.au/support</loc>
     <lastmod>2026-11-26</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
   </url>
-
-  <!-- Insights & Resources -->
   <url>
     <loc>https://vdsupplies.com.au/insights</loc>
     <lastmod>2026-11-26</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
   </url>
-
-  <!-- ARTG Regulatory Guide -->
   <url>
     <loc>https://vdsupplies.com.au/insights/artg-guide</loc>
     <lastmod>2026-11-26</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
   </url>
-
-  <!-- Trade Account Registration -->
   <url>
     <loc>https://vdsupplies.com.au/account</loc>
     <lastmod>2026-11-26</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
   </url>
 
-  <!-- Terms and Conditions -->
-  <url>
-    <loc>https://vdsupplies.com.au/terms</loc>
-    <lastmod>2026-11-29</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
-  </url>
-
-  <!-- Delivery and Supply Continuity Guide -->
-  <url>
-    <loc>https://vdsupplies.com.au/delivery-supply-continuity-guide</loc>
-    <lastmod>2026-12-02</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-
-  <!-- Healthcare Supply Capability Statement -->
+  <!-- Policies & Procurement Documentation -->
   <url>
     <loc>https://vdsupplies.com.au/healthcare-supply-capability-statement</loc>
     <lastmod>2026-12-02</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
   </url>
-
-  <!-- Product Quality, Complaints and Recalls Policy -->
+  <url>
+    <loc>https://vdsupplies.com.au/delivery-supply-continuity-guide</loc>
+    <lastmod>2026-12-02</lastmod>
+  </url>
   <url>
     <loc>https://vdsupplies.com.au/product-quality-complaints-and-recalls-policy</loc>
     <lastmod>2026-12-02</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
   </url>
-
-  <!-- Supplier Code and Ethical Sourcing Policy -->
   <url>
     <loc>https://vdsupplies.com.au/supplier-code-and-ethical-sourcing-policy</loc>
     <lastmod>2026-12-02</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
   </url>
-
-  <!-- Privacy Policy -->
+  <url>
+    <loc>https://vdsupplies.com.au/terms</loc>
+    <lastmod>2026-11-29</lastmod>
+  </url>
   <url>
     <loc>https://vdsupplies.com.au/privacy-policy</loc>
     <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
   </url>
 
-  <!-- MR Safe Stretcher (ZD-1) -->
+  <!-- Products: Ultrasound -->
   <url>
-    <loc>https://vdsupplies.com.au/product/zd-1-patient-transfer-stretcher</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <loc>https://vdsupplies.com.au/product/us-gel-5l</loc>
+    <lastmod>2026-12-24</lastmod>
   </url>
-
-  <!-- VDS Medical Trolley -->
   <url>
-    <loc>https://vdsupplies.com.au/product/vds-medical-trolley</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <loc>https://vdsupplies.com.au/product/us-gel-250ml</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://vdsupplies.com.au/product/thermasonic-gel-warmer</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://vdsupplies.com.au/product/sony-upp-110hg</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://vdsupplies.com.au/product/us-positioning-pad</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://vdsupplies.com.au/product/uv-probe-disinfector</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://vdsupplies.com.au/product/ultra-med-roll</loc>
+    <lastmod>2026-12-24</lastmod>
   </url>
 
-  <!-- Mobile X-Ray Lead Screen (FG01) -->
+  <!-- Products: X-Ray -->
+  <url>
+    <loc>https://vdsupplies.com.au/product/xray-protective-apron</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
   <url>
     <loc>https://vdsupplies.com.au/product/mobile-xray-lead-screen</loc>
     <lastmod>2026-12-16</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+  </url>
+
+  <!-- Products: MRI -->
+  <url>
+    <loc>https://vdsupplies.com.au/product/mri-safe-wheelchair</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://vdsupplies.com.au/product/zd-1-patient-transfer-stretcher</loc>
+    <lastmod>2026-12-08</lastmod>
+  </url>
+
+  <!-- Products: CT -->
+  <url>
+    <loc>https://vdsupplies.com.au/product/med-warming-cabinet</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+
+  <!-- Products: Furniture -->
+  <url>
+    <loc>https://vdsupplies.com.au/product/exam-couch-hilo</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://vdsupplies.com.au/product/vds-medical-trolley</loc>
+    <lastmod>2026-12-08</lastmod>
+  </url>
+
+  <!-- Products: Consumables -->
+  <url>
+    <loc>https://vdsupplies.com.au/product/exam-bed-sheet-10</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://vdsupplies.com.au/product/exam-gown-regular</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+
+  <!-- Products: Paper -->
+  <url>
+    <loc>https://vdsupplies.com.au/product/tisora-facial-tissue</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://vdsupplies.com.au/product/tisora-toilet-tissue</loc>
+    <lastmod>2026-12-24</lastmod>
   </url>
 
 </urlset>
-
