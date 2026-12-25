@@ -1,17 +1,21 @@
 import { useState, useMemo, useEffect } from 'react';
-import { useSearchParams, Link } from 'react-router-dom';
+import { useSearchParams, useParams, useNavigate, Link } from 'react-router-dom';
 import { Search } from 'lucide-react';
 import ProductCard from '../../components/ProductCard/ProductCard';
 import { fetchProducts } from '../../data/products';
+import { getCategoryConfigBySlug } from '../../components/SEO/categoryConfig';
 import './Catalog.css';
 
 export default function Catalog() {
+  const { categorySlug } = useParams();
+  const navigate = useNavigate();
+  const routeCategory = getCategoryConfigBySlug(categorySlug);
   const [searchParams, setSearchParams] = useSearchParams();
   const initialSearch = searchParams.get('search') || '';
   const [searchQuery, setSearchQuery] = useState(initialSearch);
   const [products, setProducts] = useState([]);
   const [loading, setLoading] = useState(true);
-  const activeCat = searchParams.get('cat') || 'all';
+  const activeCat = routeCategory?.categoryName || searchParams.get('cat') || 'all';
 
   useEffect(() => {
     const q = searchParams.get('search');
@@ -35,13 +39,13 @@ export default function Catalog() {
   const [regulatoryChecked, setRegulatoryChecked] = useState(false);
 
   useEffect(() => {
-    const cat = searchParams.get('cat');
+    const cat = routeCategory?.categoryName || searchParams.get('cat');
     if (cat && cat !== 'all') {
       setSelectedCategories([cat]);
     } else if (!cat) {
       setSelectedCategories([]);
     }
-  }, [searchParams]);
+  }, [routeCategory, searchParams]);
 
   const categoryCounts = useMemo(() => {
     const predefinedCategories = [
@@ -75,7 +79,9 @@ export default function Catalog() {
       const next = prev.includes(cat) 
         ? prev.filter(c => c !== cat) 
         : [...prev, cat];
-      if (searchParams.get('cat')) {
+      if (categorySlug) {
+        navigate('/products', { replace: true });
+      } else if (searchParams.get('cat')) {
         const nextParams = new URLSearchParams(searchParams);
         nextParams.delete('cat');
         setSearchParams(nextParams, { replace: true });
@@ -121,7 +127,11 @@ export default function Catalog() {
     setSearchQuery('');
     setSelectedSetting('');
     setRegulatoryChecked(false);
-    setSearchParams({});
+    if (categorySlug) {
+      navigate('/products');
+    } else {
+      setSearchParams({});
+    }
   };
 
   const hasFilters = selectedCategories.length > 0 || searchQuery.trim() !== '' || activeCat !== 'all' || selectedSetting !== '' || regulatoryChecked;
@@ -135,11 +145,21 @@ export default function Catalog() {
             <div className="crumbs" style={{ display: 'flex', gap: '8px', marginBottom: '24px', fontSize: '13px', fontFamily: 'var(--font-family-mono)', color: 'var(--ink-soft)' }}>
                <Link to="/" style={{ color: 'inherit', textDecoration: 'none' }}>Home</Link>
                <span>/</span>
-               <span style={{ color: 'var(--ink)' }}>Products</span>
+               {routeCategory ? (
+                 <>
+                   <Link to="/products" style={{ color: 'inherit', textDecoration: 'none' }}>Products</Link>
+                   <span>/</span>
+                   <span style={{ color: 'var(--ink)' }}>{routeCategory.categoryName}</span>
+                 </>
+               ) : (
+                 <span style={{ color: 'var(--ink)' }}>Products</span>
+               )}
             </div>
-            <h1 className="catalog__h1">Products</h1>
+            <h1 className="catalog__h1">{routeCategory ? routeCategory.heading : 'Products'}</h1>
             <p className="catalog__lead">
-              Radiology and clinical consumables, imported direct. Every line comes with its regulatory details before you order.
+              {routeCategory
+                ? routeCategory.lead
+                : 'Radiology and clinical consumables, imported direct. Every line comes with its regulatory details before you order.'}
             </p>
           </div>
         </section>

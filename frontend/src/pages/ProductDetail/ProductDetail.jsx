@@ -21,6 +21,7 @@ import {
   removeJsonLd,
   buildAbsoluteUrl
 } from '../../components/SEO/seoHelpers';
+import { getCategorySlugByName, getCategoryConfigBySlug } from '../../components/SEO/categoryConfig';
 import './ProductDetail.css';
 
 const PRODUCT_ALT_TEXT = {
@@ -145,16 +146,16 @@ const PRODUCT_SEO = {
     description: 'Shop the Thermasonic Ultrasound Gel Warmer in Australia. Rapid microprocessor-controlled heating with thermal cutoff safety and hospital-grade plug for ultrasound clinics and hospitals.',
   },
   'sony-upp-110hg': {
-    title: 'Sony UPP-110HG Thermal Paper (Box of 10) Australia | VDS',
-    description: 'Genuine Sony UPP-110HG Type II high-density glossy ultrasound thermal paper (110mm × 18m, up to 195 prints/roll). Compatible with UP-X898MD & UP-D898MD printers. Australia-wide delivery.',
+    title: 'Sony UPP-110HG Thermal Paper | Ultrasound Consumables Australia | VDS',
+    description: 'Genuine Sony UPP-110HG ultrasound thermal paper (Box of 10, 110mm × 18m Type II glossy). Essential ultrasound consumables compatible with UP-X898MD & UP-D898MD printers. Fast Australia-wide delivery.',
   },
   'us-positioning-pad': {
     title: 'Ultrasound Positioning Pad (Pelvic & TV) Australia | VDS',
     description: 'Sloped wedge VDS Ultrasound Positioning Pad (150 × 550 × 500 mm) with central U-shaped cut-out, waterproof antibacterial cover, and anti-slip base for pelvic and transvaginal scans.',
   },
   'uv-probe-disinfector': {
-    title: 'UV-C LED Ultrasound Probe Disinfector Australia | VDS',
-    description: 'Chemical-free UV-C LED Ultrasound Probe Disinfector for high-level transducer disinfection. Mercury-free, low-temperature, no cartridges or ventilation needed. Request a quote from VDS Australia.',
+    title: 'UV-C Ultrasound Probe Disinfector | Ultrasound Consumables & Equipment | VDS',
+    description: 'Chemical-free UV-C LED ultrasound probe disinfector for fast, high-level transducer disinfection. Mercury-free, low-temperature, no cartridges or ventilation needed. Request a quote from VDS Australia.',
   },
   'ultra-med-roll': {
     title: 'Ultra Medical Roll 2-Ply (25cm × 50m, Box of 20) | VDS Australia',
@@ -165,16 +166,16 @@ const PRODUCT_SEO = {
     description: 'XL X-Ray Lead Protective Gown with 0.5 mm Pb equivalent front shielding, ergonomic cross-over back straps, dosimeter pocket, and wipe-clean shell for radiology departments across Australia.',
   },
   'mri-safe-wheelchair': {
-    title: 'MR Safe Non-Metal Wheelchair (150 kg) Australia | VDS',
-    description: '100% non-metal MR SAFE wheelchair engineered for MRI suites and hospitals. Supports up to 150 kg, zero maintenance, EN12183 & ISO 7176 approved. Order online or request a quote from VDS.',
+    title: 'MRI Chair — MR Safe Non-Metal Wheelchair | MRI Equipment Australia | VDS',
+    description: 'Shop our 100% non-metal MRI chair (MR SAFE wheelchair, 150 kg capacity) built for MRI suites & hospitals. EN12183 & ISO 7176 approved MRI equipment supplied across Victoria & Australia.',
   },
   'med-warming-cabinet': {
-    title: 'Medical Warming Cabinet (Blankets & IV Fluids) Australia | VDS',
-    description: 'Hospital-grade stainless steel Medical Warming Cabinet with digital temperature control for warming blankets, IV fluids, and contrast/irrigation solutions. Fast Australia-wide dispatch from VDS.',
+    title: 'Medical Warming Cabinet | Blanket, Fluid & Contrast Warmer Australia | VDS',
+    description: 'Hospital-grade stainless steel Medical Warming Cabinet with digital temperature control for warming blankets, IV fluids, and contrast media. Order online or request a bulk quote from VDS Australia.',
   },
   'exam-couch-hilo': {
-    title: 'Electric Hi-Lo Examination Couch (2-Motor) Australia | VDS',
-    description: 'Two-motor electric Hi-Lo Examination Couch (70 cm wide, heavy-duty navy PVC vinyl, lockable castors) for clinics, imaging centres, and allied health practices across Australia.',
+    title: 'Hi-Lo Examination Bed & Couch | Medical Furniture Australia | VDS',
+    description: 'Two-motor electric Hi-Lo Examination Couch / medical bed (70 cm wide, navy PVC vinyl, lockable castors). Durable medical furniture for Australian clinics, imaging centres & allied health.',
   },
   'exam-bed-sheet-10': {
     title: 'Disposable Examination Bedsheets (Box of 200) Australia | VDS',
@@ -193,12 +194,12 @@ const PRODUCT_SEO = {
     description: 'Facility-grade Tisora Toilet Tissue Paper (Box of 48 rolls) with quick disintegration to help prevent plumbing blockages in busy Australian healthcare clinics.',
   },
   'zd-1-patient-transfer-stretcher': {
-    title: 'MR Safe Stretcher (ZD-1) | VDS Australia',
-    description: 'Explore the MR Safe Stretcher (ZD-1) with an aluminium alloy frame, manual height adjustment, 180 kg capacity, and four swivel castors. Order online or request a quote from VDS.',
+    title: 'MR Safe Stretcher (ZD-1) | MRI Equipment Australia | VDS',
+    description: 'Non-magnetic aviation aluminium MR Safe Stretcher (ZD-1) with hand-crank scissor lift, 180 kg capacity, and fold-down side rails. MRI equipment supplied across Melbourne & Australia by VDS.',
   },
   'vds-medical-trolley': {
-    title: 'VDS Medical Trolley | SUS304 Stainless Steel Clinical Trolley',
-    description: 'Discover the VDS Medical Trolley featuring SUS304 stainless steel, dual drawers, hygienic construction and smooth mobility for Australian healthcare facilities.',
+    title: 'VDS Medical Trolley | SUS304 Medical Furniture Australia',
+    description: 'Discover the VDS Medical Trolley — SUS304 stainless steel medical furniture with dual 98%-extension drawers, seamless interiors, and quiet lockable castors for Australian clinics.',
   },
   'mobile-xray-lead-screen': {
     title: 'Mobile X-Ray Lead Screen (FG01) | VDS — Victoria Diagnostic Supplies',
@@ -391,15 +392,39 @@ export default function ProductDetail() {
         };
       }
 
+      const catSlug = getCategorySlugByName(product.category);
+      const catConfig = getCategoryConfigBySlug(catSlug);
+      const breadcrumbItems = [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_URL}/` },
+        { '@type': 'ListItem', position: 2, name: 'Products', item: `${SITE_URL}/products` },
+      ];
+      if (catConfig) {
+        breadcrumbItems.push({
+          '@type': 'ListItem',
+          position: 3,
+          name: catConfig.heading,
+          item: `${SITE_URL}/products/${catConfig.slug}`,
+        });
+        breadcrumbItems.push({
+          '@type': 'ListItem',
+          position: 4,
+          name: product.name,
+          item: canonicalUrl,
+        });
+      } else {
+        breadcrumbItems.push({
+          '@type': 'ListItem',
+          position: 3,
+          name: product.name,
+          item: canonicalUrl,
+        });
+      }
+
       upsertJsonLd('product-schema', productSchema);
       upsertJsonLd('breadcrumb-schema', {
         '@context': 'https://schema.org',
         '@type': 'BreadcrumbList',
-        itemListElement: [
-          { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_URL}/` },
-          { '@type': 'ListItem', position: 2, name: 'Products', item: `${SITE_URL}/products` },
-          { '@type': 'ListItem', position: 3, name: product.name, item: canonicalUrl }
-        ]
+        itemListElement: breadcrumbItems
       });
     } else if (!loading) {
       document.title = 'Product Not Found | VDS — Victoria Diagnostic Supplies';
@@ -449,6 +474,16 @@ export default function ProductDetail() {
           <Link to="/">Home</Link>
           <ChevronRight size={14} />
           <Link to="/products">Products</Link>
+          {(() => {
+            const catSlug = getCategorySlugByName(product.category);
+            if (!catSlug) return null;
+            return (
+              <>
+                <ChevronRight size={14} />
+                <Link to={`/products/${catSlug}`}>{product.category}</Link>
+              </>
+            );
+          })()}
           <ChevronRight size={14} />
           <span>{product.name}</span>
         </div>

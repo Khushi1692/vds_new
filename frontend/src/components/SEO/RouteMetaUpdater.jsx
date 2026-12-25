@@ -9,23 +9,24 @@ import {
   removeJsonLd,
   buildAbsoluteUrl
 } from './seoHelpers';
+import { getCategoryConfigBySlug } from './categoryConfig';
 
 const INDEX_ROBOTS = 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1';
 
 const ROUTE_SEO_DATA = {
   '/': {
-    title: 'Victoria Diagnostic Supplies (VDS) | Radiology & Diagnostic Supplies Australia',
-    description: 'Victoria Diagnostic Supplies (VDS) supplies Australian hospitals, imaging centres, and clinics with diagnostic equipment, radiology supplies, ultrasound consumables, and probe repair. Fast Victoria and Australia-wide delivery.',
+    title: 'Victoria Diagnostic Supplies (VDS) | MRI Equipment, Ultrasound Consumables & Probe Repair',
+    description: 'Victoria Diagnostic Supplies (VDS) supplies Australian clinics and hospitals with MRI equipment, ultrasound consumables, medical furniture, Sony thermal paper, warming cabinets, and ultrasound probe repair service. Fast Victoria & Australia-wide delivery.',
     crumb: null
   },
   '/products': {
-    title: 'Radiology Supplies & Medical Imaging Consumables | VDS Australia',
-    description: 'Shop radiology supplies, diagnostic supplies, ultrasound gel, Sony thermal paper, UV-C probe disinfectors, X-ray lead screens, MR safe equipment, and clinic consumables supplied direct across Australia.',
+    title: 'Ultrasound Consumables, MRI Equipment & Medical Furniture | VDS Australia',
+    description: 'Shop radiology supplies, ultrasound consumables, MRI equipment (chairs & stretchers), medical furniture (hi-lo beds & trolleys), warming cabinets, Sony thermal paper, and diagnostic supplies across Australia.',
     crumb: 'Products'
   },
   '/catalog': {
-    title: 'Radiology Supplies & Medical Imaging Consumables | VDS Australia',
-    description: 'Shop radiology supplies, diagnostic supplies, ultrasound gel, Sony thermal paper, UV-C probe disinfectors, X-ray lead screens, MR safe equipment, and clinic consumables supplied direct across Australia.',
+    title: 'Ultrasound Consumables, MRI Equipment & Medical Furniture | VDS Australia',
+    description: 'Shop radiology supplies, ultrasound consumables, MRI equipment (chairs & stretchers), medical furniture (hi-lo beds & trolleys), warming cabinets, Sony thermal paper, and diagnostic supplies across Australia.',
     canonicalPath: '/products',
     robots: 'noindex, follow',
     crumb: null
@@ -46,15 +47,15 @@ const ROUTE_SEO_DATA = {
     crumb: 'Why VDS'
   },
   '/probe-repair': {
-    title: 'Ultrasound Probe Repair Melbourne & Australia | VDS',
-    description: 'Ultrasound probe repair with an estimated 2–3 week turnaround, warranty on every repair, and after-hours clinic pickup and delivery across Melbourne and Australia.',
+    title: 'Ultrasound Probe Repair Service Melbourne & Australia | VDS',
+    description: 'Specialist ultrasound probe repair service for curved, linear, phased array & endocavity ultrasound probes. Estimated 2–3 week turnaround, warranty on every repair, and after-hours clinic pickup across Melbourne & Australia.',
     crumb: 'Ultrasound Probe Repair',
     schema: {
       '@context': 'https://schema.org',
       '@type': 'Service',
-      name: 'Ultrasound Probe Repair',
-      serviceType: 'Ultrasound Transducer & Probe Repair',
-      description: 'Diagnostic assessment, repair report, cost estimate approval, warranty-backed repair, and after-hours clinic pickup and delivery for curved, linear, phased array, and endocavity ultrasound probes.',
+      name: 'Ultrasound Probe Repair Service',
+      serviceType: 'Ultrasound Probe Repair Service',
+      description: 'Diagnostic assessment, repair report, cost estimate approval, warranty-backed ultrasound probe repair service, and after-hours clinic pickup and delivery for curved, linear, phased array, and endocavity ultrasound probes.',
       url: `${SITE_URL}/probe-repair`,
       areaServed: {
         '@type': 'Country',
@@ -225,6 +226,50 @@ export default function RouteMetaUpdater() {
       upsertMetaTag('property', 'og:url', canonicalUrl);
       upsertMetaTag('name', 'twitter:url', canonicalUrl);
       removeJsonLd('route-schema');
+      return;
+    }
+
+    const categoryMatch = pathname.match(/^\/products\/([^/]+)$/);
+    const categoryConfig = categoryMatch ? getCategoryConfigBySlug(categoryMatch[1]) : null;
+
+    if (categoryConfig) {
+      const canonicalUrl = buildAbsoluteUrl(`/products/${categoryConfig.slug}`);
+      document.title = categoryConfig.title;
+      upsertMetaTag('name', 'description', categoryConfig.description);
+      upsertMetaTag('name', 'robots', INDEX_ROBOTS);
+      upsertCanonical(canonicalUrl);
+
+      upsertMetaTag('property', 'og:type', 'website');
+      upsertMetaTag('property', 'og:url', canonicalUrl);
+      upsertMetaTag('property', 'og:title', categoryConfig.title);
+      upsertMetaTag('property', 'og:description', categoryConfig.description);
+      upsertMetaTag('property', 'og:image', DEFAULT_OG_IMAGE);
+
+      upsertMetaTag('name', 'twitter:url', canonicalUrl);
+      upsertMetaTag('name', 'twitter:title', categoryConfig.title);
+      upsertMetaTag('name', 'twitter:description', categoryConfig.description);
+      upsertMetaTag('name', 'twitter:image', DEFAULT_OG_IMAGE);
+
+      removeJsonLd('product-schema');
+      upsertJsonLd('route-schema', {
+        '@context': 'https://schema.org',
+        '@type': 'CollectionPage',
+        name: categoryConfig.heading,
+        description: categoryConfig.description,
+        url: canonicalUrl,
+        isPartOf: {
+          '@id': `${SITE_URL}/#website`
+        }
+      });
+      upsertJsonLd('breadcrumb-schema', {
+        '@context': 'https://schema.org',
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_URL}/` },
+          { '@type': 'ListItem', position: 2, name: 'Products', item: `${SITE_URL}/products` },
+          { '@type': 'ListItem', position: 3, name: categoryConfig.heading, item: canonicalUrl }
+        ]
+      });
       return;
     }
 

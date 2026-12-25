@@ -632,7 +632,7 @@ export default function Terms() {
               <p><strong>Address:</strong> Clyde North, Victoria, Australia</p>
               <p><strong>Phone:</strong> <a href="tel:0422228496" style={{ color: '#1c4d80', textDecoration: 'none' }}>0422 228 496</a></p>
               <p><strong>Email:</strong> <a href="mailto:info@vdsupplies.com.au" style={{ color: '#1c4d80', textDecoration: 'none' }}>info@vdsupplies.com.au</a></p>
-              <p><strong>Website:</strong> <a href="https://www.vdsupplies.com.au" target="_blank" rel="noopener noreferrer" style={{ color: '#1c4d80', textDecoration: 'none' }}>www.vdsupplies.com.au</a></p>
+              <p><strong>Website:</strong> <a href="https://vdsupplies.com.au" target="_blank" rel="noopener noreferrer" style={{ color: '#1c4d80', textDecoration: 'none' }}>vdsupplies.com.au</a></p>
             </div>
             <p style={{ marginTop: '20px', fontSize: '13.5px', color: '#64748b' }}>
               &copy; {new Date().getFullYear()} Victoria Diagnostic Supplies Pty Ltd. All rights reserved.

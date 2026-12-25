@@ -1,4 +1,5 @@
 import { useEffect } from 'react';
+import { Link } from 'react-router-dom';
 import { ExternalLink } from 'lucide-react';
 import './ARTGGuide.css';
 
@@ -61,6 +62,11 @@ export default function ARTGGuide() {
               View the entry <ExternalLink size={14} style={{ display: 'inline', marginBottom: '-2px' }}/>
             </a>
           </div>
+
+          <h2>Related VDS resources</h2>
+          <p>
+            Explore our <Link to="/products/ultrasound" className="inline-link">ultrasound consumables</Link> (including <Link to="/product/us-gel-5l" className="inline-link">Ultrasound Gel 5L</Link> and <Link to="/product/sony-upp-110hg" className="inline-link">Sony UPP-110HG thermal paper</Link>), check our <Link to="/probe-repair" className="inline-link">ultrasound probe repair service</Link>, browse <Link to="/products/mri" className="inline-link">MRI equipment</Link> and <Link to="/products/furniture" className="inline-link">medical furniture</Link>, or review our <Link to="/quality" className="inline-link">Quality &amp; ARTG page</Link>.
+          </p>
 
           <div className="guide__disclaimer">
             General guidance only. For your obligations, refer to the TGA or your own regulatory adviser.

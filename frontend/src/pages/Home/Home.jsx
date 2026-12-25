@@ -250,7 +250,7 @@ export default function Home() {
               ].map((cat, idx) => {
                 const linesCount = getCategoryLines(cat.name, cat.defaultLines);
                 return (
-                <Link to={`/products?cat=${encodeURIComponent(cat.name)}`} key={idx} style={{
+                <Link to={`/products/${cat.name.toLowerCase()}`} key={idx} style={{
                   padding: '1.4rem',
                   borderRight: '1px solid rgba(255,255,255,0.08)',
                   borderBottom: '1px solid rgba(255,255,255,0.08)',

@@ -77,6 +77,36 @@
     <lastmod>2026-12-04</lastmod>
   </url>
 
+  <!-- Product Categories -->
+  <url>
+    <loc>https://vdsupplies.com.au/products/ultrasound</loc>
+    <lastmod>2026-12-25</lastmod>
+  </url>
+  <url>
+    <loc>https://vdsupplies.com.au/products/mri</loc>
+    <lastmod>2026-12-25</lastmod>
+  </url>
+  <url>
+    <loc>https://vdsupplies.com.au/products/furniture</loc>
+    <lastmod>2026-12-25</lastmod>
+  </url>
+  <url>
+    <loc>https://vdsupplies.com.au/products/xray</loc>
+    <lastmod>2026-12-25</lastmod>
+  </url>
+  <url>
+    <loc>https://vdsupplies.com.au/products/ct</loc>
+    <lastmod>2026-12-25</lastmod>
+  </url>
+  <url>
+    <loc>https://vdsupplies.com.au/products/consumables</loc>
+    <lastmod>2026-12-25</lastmod>
+  </url>
+  <url>
+    <loc>https://vdsupplies.com.au/products/paper</loc>
+    <lastmod>2026-12-25</lastmod>
+  </url>
+
   <!-- Products: Ultrasound -->
   <url>
     <loc>https://vdsupplies.com.au/product/us-gel-5l</loc>
