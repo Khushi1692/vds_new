@@ -55,7 +55,6 @@ export default function Checkout() {
   const [error, setError] = useState(null);
 
   useEffect(() => {
-    document.title = "Final Tax Invoice Request | Victoria Diagnostic Supplies";
     window.scrollTo(0, 0);
 
     if (!user && !token) {

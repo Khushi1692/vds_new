@@ -13,7 +13,6 @@ export default function Insights() {
   const canvasRef = useRef(null);
 
   useEffect(() => {
-    document.title = "Insights | VDS";
     window.scrollTo(0, 0);
   }, []);
 

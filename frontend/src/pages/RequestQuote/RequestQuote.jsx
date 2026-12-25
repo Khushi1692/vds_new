@@ -28,7 +28,6 @@ export default function RequestQuote() {
   const [file, setFile] = useState(null);
 
   useEffect(() => {
-    document.title = "Talk to Us | VDS — Victoria Diagnostic Supplies";
     if (productId) {
       setForm(prev => ({
         ...prev,

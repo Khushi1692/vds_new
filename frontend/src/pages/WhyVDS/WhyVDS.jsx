@@ -4,14 +4,6 @@ import './WhyVDS.css';
 
 export default function WhyVDS() {
   useEffect(() => {
-    document.title = "Why VDS | Victoria Diagnostic Supplies";
-    const meta = document.querySelector('meta[name="description"]');
-    if (meta) {
-      meta.setAttribute(
-        'content',
-        'Learn why clinical teams choose VDS. A shorter supply line, no wholesaler margin, and clinician-led accountability.'
-      );
-    }
     window.scrollTo(0, 0);
   }, []);
 

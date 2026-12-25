@@ -6,7 +6,6 @@ import './Quality.css';
 
 export default function Quality() {
   useEffect(() => {
-    document.title = "Quality & ARTG | VDS";
     window.scrollTo(0, 0);
   }, []);
 

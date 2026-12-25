@@ -21,17 +21,6 @@ export default function Catalog() {
   }, [searchParams]);
 
   useEffect(() => {
-    document.title = "Radiology Supplies | VDS — Victoria Diagnostic Supplies";
-    const meta = document.querySelector('meta[name="description"]');
-    if (meta) {
-      meta.setAttribute(
-        'content',
-        'Contrast, injector, positioning, protection and ultrasound consumables and equipment, supplied directly by VDS (Victoria Diagnostic Supplies).'
-      );
-    }
-  }, []);
-
-  useEffect(() => {
     fetchProducts().then(data => {
       setProducts(data);
       setLoading(false);

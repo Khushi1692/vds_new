@@ -4,7 +4,6 @@ import './ARTGGuide.css';
 
 export default function ARTGGuide() {
   useEffect(() => {
-    document.title = "How to check an ARTG entry before you buy | VDS";
     window.scrollTo(0, 0);
   }, []);
 

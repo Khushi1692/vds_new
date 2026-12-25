@@ -89,7 +89,7 @@ export default function Footer() {
               <LinkedinIcon style={{ width: 16, height: 16 }} />
             </a>
             <a
-              href="https://www.instagram.com/victoria_diagnostic_supplies?cplk=MTV4OXY2bW5qajMzeg%3D%3D"
+              href="https://www.instagram.com/victoria_diagnostic_supplies"
               target="_blank"
               rel="noopener noreferrer"
               className="footer__social-link"

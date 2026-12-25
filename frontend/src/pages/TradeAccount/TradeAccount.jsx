@@ -10,7 +10,6 @@ export default function TradeAccount() {
   const [address, setAddress] = useState('');
 
   useEffect(() => {
-    document.title = "Open a trade account | VDS";
     window.scrollTo(0, 0);
   }, []);
 

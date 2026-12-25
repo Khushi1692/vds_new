@@ -38,17 +38,6 @@ export default function Home() {
     return `${count} line${count === 1 ? '' : 's'}`;
   };
 
-  useEffect(() => {
-    document.title = "VDS | Victoria Diagnostic Supplies — Medical Consumables & Radiology Equipment, Australia";
-    const meta = document.querySelector('meta[name="description"]');
-    if (meta) {
-      meta.setAttribute(
-        'content',
-        'Medical consumables and radiology equipment supplied to Australian clinics, hospitals and imaging departments — with manufacturer relationships behind our products for anything more specific.'
-      );
-    }
-  }, []);
-
   const canvasRef = useRef(null);
 
   useEffect(() => {

@@ -44,7 +44,6 @@ export default function Profile() {
   const [companyForm, setCompanyForm] = useState({ companyName: '', companyAbn: '' });
 
   useEffect(() => {
-    document.title = "Company Profile & Stores | Victoria Diagnostic Supplies";
     window.scrollTo(0, 0);
   }, []);
 

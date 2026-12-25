@@ -13,9 +13,106 @@ import Button from '../../components/Button/Button';
 import ProductCard from '../../components/ProductCard/ProductCard';
 import { fetchProductById, fetchRelatedProducts } from '../../data/products';
 import { CartContext } from '../../context/CartContext';
+import {
+  SITE_URL,
+  upsertMetaTag,
+  upsertCanonical,
+  upsertJsonLd,
+  removeJsonLd,
+  buildAbsoluteUrl
+} from '../../components/SEO/seoHelpers';
 import './ProductDetail.css';
 
 const PRODUCT_ALT_TEXT = {
+  'us-gel-5l': [
+    'Ultrasound Gel 5L box of 4 containers for diagnostic imaging clinics',
+    'Ultrasound Gel 5L acoustically correct hypoallergenic coupling gel',
+    'Ultrasound Gel 5L bulk container close-up label view',
+    'Ultrasound Gel 5L clinic dispensing view'
+  ],
+  'us-gel-250ml': [
+    'Ultrasound Gel 250ml dispenser bottle carton of 12',
+    'Ultrasound Gel 250ml hypoallergenic water-soluble coupling gel',
+    'Ultrasound Gel 250ml ergonomic bottle side view',
+    'Ultrasound Gel 250ml cap and dispenser nozzle detail'
+  ],
+  'thermasonic-gel-warmer': [
+    'Thermasonic Ultrasound Gel Warmer countertop unit for diagnostic clinics',
+    'Thermasonic Ultrasound Gel Warmer bottle heating view',
+    'Thermasonic Ultrasound Gel Warmer control and cord detail',
+    'Thermasonic Ultrasound Gel Warmer side profile'
+  ],
+  'sony-upp-110hg': [
+    'Sony UPP-110HG high-density glossy ultrasound thermal paper rolls',
+    'Sony UPP-110HG 110mm x 18m A6 ultrasound print media box of 10',
+    'Sony UPP-110HG Type II ultrasound printer roll packaging',
+    'Sony UPP-110HG thermal recording paper compatibility view'
+  ],
+  'us-positioning-pad': [
+    'VDS Ultrasound Positioning Pad sloped wedge with central U-shaped cut-out',
+    'VDS Ultrasound Positioning Pad blue waterproof antibacterial covering',
+    'VDS Ultrasound Positioning Pad dimensions 150 x 550 x 500 mm',
+    'VDS Ultrasound Positioning Pad anti-slip base and water-repellent zip'
+  ],
+  'uv-probe-disinfector': [
+    'UV-C LED Ultrasound Probe Disinfector chamber for chemical-free disinfection',
+    'UV-C LED Ultrasound Probe Disinfector interior LED array view'
+  ],
+  'ultra-med-roll': [
+    'Ultra Medical Roll 2-ply 25 cm x 50 m ultrasound wipe and clinic roll',
+    'Ultra Medical Roll perforated virgin wood pulp sheets',
+    'Ultra Medical Roll box of 20 rolls for imaging clinics'
+  ],
+  'xray-protective-apron': [
+    'X-Ray Lead Protective Gown 0.5 mm Pb equivalent XL front shielding apron',
+    'X-Ray Lead Protective Gown cross-over back strap ergonomic design',
+    'X-Ray Lead Protective Gown chest dosimeter pocket detail',
+    'X-Ray Lead Protective Gown wipe-clean coated exterior'
+  ],
+  'mri-safe-wheelchair': [
+    'MR SAFE Non-Metal Wheelchair 150 kg capacity for MRI suites',
+    'MR SAFE Non-Metal Wheelchair rotomolded PE frame side view',
+    'MR SAFE Non-Metal Wheelchair PU tubeless tyres and nylon rims',
+    'MR SAFE Non-Metal Wheelchair footrest and ergonomic seat'
+  ],
+  'med-warming-cabinet': [
+    'Medical Warming Cabinet stainless steel for blankets, IV fluids and contrast',
+    'Medical Warming Cabinet digital temperature display view',
+    'Medical Warming Cabinet interior shelving configuration',
+    'Medical Warming Cabinet side profile'
+  ],
+  'exam-couch-hilo': [
+    'Premium Hi-Lo Examination Couch two-motor electric lift in navy vinyl',
+    'Premium Hi-Lo Examination Couch adjustable head section profile',
+    'Premium Hi-Lo Examination Couch steel frame and lockable castors',
+    'Premium Hi-Lo Examination Couch 70 cm wide padded surface',
+    'Premium Hi-Lo Examination Couch clinical treatment position'
+  ],
+  'exam-bed-sheet-10': [
+    'Disposable Examination Bedsheets 240 x 70 cm dark blue non-woven box of 200',
+    'Disposable Examination Bedsheets rolled hygienic clinic cover',
+    'Disposable Examination Bedsheets pack of 10 fluid-resistant sheets',
+    'Disposable Examination Bedsheets texture and barrier detail'
+  ],
+  'exam-gown-regular': [
+    'Disposable Patient Examination Gowns dark blue non-woven carton of 100',
+    'Disposable Patient Examination Gown 105 x 140 cm breathable design',
+    'Disposable Patient Examination Gown shoulder sleeves and waist ties',
+    'Disposable Patient Examination Gowns packs of 10 clinic packaging'
+  ],
+  'tisora-facial-tissue': [
+    'Tisora Facial Tissue 2-ply ultra-soft hypoallergenic box of 50',
+    'Tisora Facial Tissue clinical examination room dispenser pack',
+    'Tisora Facial Tissue absorbent 2-ply sheet detail',
+    'Tisora Facial Tissue bulk healthcare carton view'
+  ],
+  'tisora-toilet-tissue': [
+    'Tisora Toilet Tissue Paper 48-roll carton for healthcare clinics',
+    'Tisora Toilet Tissue Paper soft absorbent roll detail',
+    'Tisora Toilet Tissue Paper rapid-disintegration plumbing-safe design',
+    'Tisora Toilet Tissue Paper bulk clinic washroom supply',
+    'Tisora Toilet Tissue Paper packaging view'
+  ],
   'zd-1-patient-transfer-stretcher': [
     'ZD-1 stretcher with raised backrest and IV pole',
     'Flat stretcher with the side rail lowered',
@@ -35,6 +132,66 @@ const PRODUCT_ALT_TEXT = {
 };
 
 const PRODUCT_SEO = {
+  'us-gel-5l': {
+    title: 'Ultrasound Gel 5L (Box of 4) Australia | VDS — Victoria Diagnostic Supplies',
+    description: 'Buy bulk 5L ultrasound coupling gel (Box of 4 × 5L) in Australia. Acoustically correct, hypoallergenic, fragrance-free, paraben-free, and water-soluble for imaging clinics. Fast Victoria & nationwide delivery.',
+  },
+  'us-gel-250ml': {
+    title: 'Ultrasound Gel 250ml (Carton of 12) Australia | VDS',
+    description: 'Order 250ml ultrasound gel dispenser bottles (Carton of 12) across Australia. Hypoallergenic, water-soluble, fragrance-free, and paraben-free coupling gel supplied direct by VDS Melbourne.',
+  },
+  'thermasonic-gel-warmer': {
+    title: 'Thermasonic Ultrasound Gel Warmer Australia | VDS',
+    description: 'Shop the Thermasonic Ultrasound Gel Warmer in Australia. Rapid microprocessor-controlled heating with thermal cutoff safety and hospital-grade plug for ultrasound clinics and hospitals.',
+  },
+  'sony-upp-110hg': {
+    title: 'Sony UPP-110HG Thermal Paper (Box of 10) Australia | VDS',
+    description: 'Genuine Sony UPP-110HG Type II high-density glossy ultrasound thermal paper (110mm × 18m, up to 195 prints/roll). Compatible with UP-X898MD & UP-D898MD printers. Australia-wide delivery.',
+  },
+  'us-positioning-pad': {
+    title: 'Ultrasound Positioning Pad (Pelvic & TV) Australia | VDS',
+    description: 'Sloped wedge VDS Ultrasound Positioning Pad (150 × 550 × 500 mm) with central U-shaped cut-out, waterproof antibacterial cover, and anti-slip base for pelvic and transvaginal scans.',
+  },
+  'uv-probe-disinfector': {
+    title: 'UV-C LED Ultrasound Probe Disinfector Australia | VDS',
+    description: 'Chemical-free UV-C LED Ultrasound Probe Disinfector for high-level transducer disinfection. Mercury-free, low-temperature, no cartridges or ventilation needed. Request a quote from VDS Australia.',
+  },
+  'ultra-med-roll': {
+    title: 'Ultra Medical Roll 2-Ply (25cm × 50m, Box of 20) | VDS Australia',
+    description: 'High-absorbency 2-ply Ultra Medical Roll (25 cm × 50 m, 150 perforated sheets) made from 100% virgin wood pulp for removing ultrasound gel and clinical wipe-downs. Supplied Australia-wide.',
+  },
+  'xray-protective-apron': {
+    title: 'X-Ray Lead Protective Apron (0.5 mm Pb, XL) Australia | VDS',
+    description: 'XL X-Ray Lead Protective Gown with 0.5 mm Pb equivalent front shielding, ergonomic cross-over back straps, dosimeter pocket, and wipe-clean shell for radiology departments across Australia.',
+  },
+  'mri-safe-wheelchair': {
+    title: 'MR Safe Non-Metal Wheelchair (150 kg) Australia | VDS',
+    description: '100% non-metal MR SAFE wheelchair engineered for MRI suites and hospitals. Supports up to 150 kg, zero maintenance, EN12183 & ISO 7176 approved. Order online or request a quote from VDS.',
+  },
+  'med-warming-cabinet': {
+    title: 'Medical Warming Cabinet (Blankets & IV Fluids) Australia | VDS',
+    description: 'Hospital-grade stainless steel Medical Warming Cabinet with digital temperature control for warming blankets, IV fluids, and contrast/irrigation solutions. Fast Australia-wide dispatch from VDS.',
+  },
+  'exam-couch-hilo': {
+    title: 'Electric Hi-Lo Examination Couch (2-Motor) Australia | VDS',
+    description: 'Two-motor electric Hi-Lo Examination Couch (70 cm wide, heavy-duty navy PVC vinyl, lockable castors) for clinics, imaging centres, and allied health practices across Australia.',
+  },
+  'exam-bed-sheet-10': {
+    title: 'Disposable Examination Bedsheets (Box of 200) Australia | VDS',
+    description: 'Fluid-resistant dark blue non-woven disposable examination bedsheets (240 × 70 cm, Box of 200). Hygienic barrier for couches, stretchers, and clinic beds across Victoria & Australia.',
+  },
+  'exam-gown-regular': {
+    title: 'Disposable Patient Gowns (Carton of 100) Australia | VDS',
+    description: 'Breathable non-woven disposable patient examination gowns (105 × 140 cm, Carton of 100, dark blue). Single-use clinical coverage supplied direct by VDS Melbourne.',
+  },
+  'tisora-facial-tissue': {
+    title: 'Tisora Facial Tissue 2-Ply (Box of 50) Australia | VDS',
+    description: 'Ultra-soft, hypoallergenic 2-ply Tisora Facial Tissues (Box of 50 packs) for medical clinics, exam rooms, and healthcare waiting areas. Fast Australia-wide delivery.',
+  },
+  'tisora-toilet-tissue': {
+    title: 'Tisora Toilet Tissue Paper (Box of 48 Rolls) Australia | VDS',
+    description: 'Facility-grade Tisora Toilet Tissue Paper (Box of 48 rolls) with quick disintegration to help prevent plumbing blockages in busy Australian healthcare clinics.',
+  },
   'zd-1-patient-transfer-stretcher': {
     title: 'MR Safe Stretcher (ZD-1) | VDS Australia',
     description: 'Explore the MR Safe Stretcher (ZD-1) with an aluminium alloy frame, manual height adjustment, 180 kg capacity, and four swivel castors. Order online or request a quote from VDS.',
@@ -159,17 +316,101 @@ export default function ProductDetail() {
   useEffect(() => {
     if (product) {
       const customSeo = PRODUCT_SEO[product.id];
-      document.title = customSeo?.title || `${product.name} | VDS — Victoria Diagnostic Supplies`;
-      const meta = document.querySelector('meta[name="description"]');
-      if (meta) {
-        meta.setAttribute(
-          'content',
-          customSeo?.description || `${product.tagline || ''} Available through VDS (Victoria Diagnostic Supplies) Australia.`
-        );
+      const title = customSeo?.title || `${product.name} | VDS — Victoria Diagnostic Supplies`;
+      const description =
+        customSeo?.description ||
+        `${product.tagline || product.description?.slice(0, 140) || ''} Available through VDS (Victoria Diagnostic Supplies) Australia.`.trim();
+      const canonicalUrl = buildAbsoluteUrl(`/product/${product.id}`);
+      const rawImage = (product.images && product.images.length > 0 ? product.images[0] : product.image) || '/images/interactive-clinic-room.jpg';
+      const imagePath = rawImage.replace(/\.(png|jpe?g)$/i, '.webp');
+      const imageUrl = imagePath.startsWith('http') ? imagePath : `${SITE_URL}${imagePath.startsWith('/') ? '' : '/'}${imagePath}`;
+      const availabilityUrl =
+        product.stockStatus === 'Out of Stock'
+          ? 'https://schema.org/OutOfStock'
+          : product.stockStatus === 'Limited Stock'
+          ? 'https://schema.org/LimitedAvailability'
+          : 'https://schema.org/InStock';
+
+      document.title = title;
+      upsertMetaTag('name', 'description', description);
+      upsertMetaTag('name', 'robots', 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1');
+      upsertCanonical(canonicalUrl);
+
+      upsertMetaTag('property', 'og:type', 'product');
+      upsertMetaTag('property', 'og:url', canonicalUrl);
+      upsertMetaTag('property', 'og:title', title);
+      upsertMetaTag('property', 'og:description', description);
+      upsertMetaTag('property', 'og:image', imageUrl);
+
+      upsertMetaTag('name', 'twitter:url', canonicalUrl);
+      upsertMetaTag('name', 'twitter:title', title);
+      upsertMetaTag('name', 'twitter:description', description);
+      upsertMetaTag('name', 'twitter:image', imageUrl);
+
+      const allImages = (product.images && product.images.length > 0 ? product.images : [rawImage])
+        .filter((img) => img && img !== '/images/placeholder.jpg')
+        .map((img) => {
+          const normalized = img.replace(/\.(png|jpe?g)$/i, '.webp');
+          return normalized.startsWith('http') ? normalized : `${SITE_URL}${normalized.startsWith('/') ? '' : '/'}${normalized}`;
+        });
+
+      const productSchema = {
+        '@context': 'https://schema.org',
+        '@type': 'Product',
+        name: product.name,
+        description: product.description || description,
+        sku: product.sku || undefined,
+        category: product.category || undefined,
+        image: allImages.length > 0 ? allImages : [imageUrl],
+        url: canonicalUrl,
+        brand: {
+          '@type': 'Brand',
+          name: product.name.toLowerCase().includes('sony')
+            ? 'Sony'
+            : product.name.toLowerCase().includes('tisora')
+            ? 'Tisora'
+            : product.id === 'thermasonic-gel-warmer'
+            ? 'Thermasonic'
+            : 'Victoria Diagnostic Supplies'
+        }
+      };
+
+      if (typeof product.price === 'number' && product.price > 0) {
+        productSchema.offers = {
+          '@type': 'Offer',
+          url: canonicalUrl,
+          priceCurrency: 'AUD',
+          price: product.price.toFixed(2),
+          availability: availabilityUrl,
+          itemCondition: 'https://schema.org/NewCondition',
+          seller: {
+            '@type': 'Organization',
+            name: 'Victoria Diagnostic Supplies Pty Ltd',
+            url: `${SITE_URL}/`
+          }
+        };
       }
+
+      upsertJsonLd('product-schema', productSchema);
+      upsertJsonLd('breadcrumb-schema', {
+        '@context': 'https://schema.org',
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_URL}/` },
+          { '@type': 'ListItem', position: 2, name: 'Products', item: `${SITE_URL}/products` },
+          { '@type': 'ListItem', position: 3, name: product.name, item: canonicalUrl }
+        ]
+      });
     } else if (!loading) {
-      document.title = "Product Not Found | VDS — Victoria Diagnostic Supplies";
+      document.title = 'Product Not Found | VDS — Victoria Diagnostic Supplies';
+      upsertMetaTag('name', 'robots', 'noindex, follow');
+      removeJsonLd('product-schema');
+      removeJsonLd('breadcrumb-schema');
     }
+
+    return () => {
+      removeJsonLd('product-schema');
+    };
   }, [product, loading]);
 
   const handleAddToCart = () => {
@@ -253,6 +494,7 @@ export default function ProductDetail() {
                   alt={PRODUCT_ALT_TEXT[product.id]?.[activeImage] || product.name} 
                   className="pd__hero-img" 
                   decoding="async" 
+                  fetchPriority="high"
                   style={{ width: '100%', maxHeight: '450px', objectFit: 'contain', display: 'block', borderRadius: '8px', transform: (product.id === 'us-gel-250ml' && product.images && activeImage === product.images.length - 1) ? 'rotate(90deg)' : 'none' }}
                 />
               ) : (

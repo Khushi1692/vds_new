@@ -27,15 +27,6 @@ import './AboutUs.css';
 
 export default function AboutUs() {
   useEffect(() => {
-    document.title = "About VDS | Victoria Diagnostic Supplies";
-    const meta = document.querySelector('meta[name="description"]');
-    if (meta) {
-      meta.setAttribute(
-        'content',
-        "Victoria Diagnostic Supplies (VDS) supplies medical consumables and radiology equipment to Australian healthcare providers, backed by manufacturer relationships for anything non-standard."
-      );
-    }
-
     const observer = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
         if (entry.isIntersecting) {
